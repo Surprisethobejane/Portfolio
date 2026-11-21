@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Surprise Thobejane — Graphic Design Student</title>
+<meta name="theme-color" content="#F4F0E8" />
+<meta name="description" content="The portfolio of Suprise Thobejane, an Integrated Communication Designer working across branding, digital design, packaging, interaction, and 3D." />
+<title>Suprise Thobejane — Integrated Communication Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -910,6 +912,117 @@ nav.scrolled {
 }
 .proj-nav-back:hover { color: var(--accent); }
 
+/* Connected project explorations */
+.chapter-intro {
+  margin-bottom: 48px;
+}
+.chapter-list {
+  border-top: 1px solid var(--border);
+}
+.chapter-link {
+  display: grid;
+  grid-template-columns: 56px 1fr 32px;
+  align-items: start;
+  gap: 24px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.chapter-link.has-thumb {
+  grid-template-columns: 56px 1fr 220px 32px;
+  align-items: center;
+}
+.chapter-number {
+  padding-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+}
+.chapter-link.has-thumb .chapter-number { padding-top: 0; }
+.chapter-name {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: color 0.25s var(--ease);
+}
+.chapter-blurb {
+  margin-top: 10px;
+  max-width: 560px;
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-dim);
+}
+.chapter-thumb {
+  width: 220px;
+  height: 124px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.chapter-arrow {
+  justify-self: end;
+  padding-top: 4px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink-dim);
+  transition: color 0.25s var(--ease), transform 0.35s var(--ease);
+}
+.chapter-link:hover .chapter-name,
+.chapter-link:focus-visible .chapter-name { color: var(--accent); }
+.chapter-link:hover .chapter-arrow,
+.chapter-link:focus-visible .chapter-arrow {
+  color: var(--accent);
+  transform: translate(4px, -4px);
+}
+.chapter-link:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+}
+
+/* Exploration (chapter) pages: built from the project page system */
+.exploration-hero {
+  height: 78vh;
+  min-height: 460px;
+}
+.exploration-hero .project-hero-title {
+  max-width: 900px;
+  font-size: clamp(44px, 6vw, 92px);
+}
+.exploration-hero .project-hero-desc { max-width: 520px; }
+.exploration-back {
+  display: inline-block;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.exploration-back:hover { color: var(--white); }
+.exploration-hero.no-img { background: var(--card-bg); }
+.exploration-hero.no-img .project-hero-content { color: var(--ink); }
+.exploration-hero.no-img .project-hero-category { color: var(--accent); }
+.exploration-hero.no-img .exploration-back:hover { color: var(--ink); }
+.exploration-hero.no-img .project-hero-desc { color: var(--ink-dim); }
+.exploration-placeholder {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(14,14,12,0.035) 0, rgba(14,14,12,0.035) 1px, transparent 1px, transparent 12px),
+    var(--card-bg);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.exploration-placeholder.wide { aspect-ratio: 16 / 9; }
+
 /* ─── Footer ─── */
 footer {
   border-top: 1px solid var(--border);
@@ -1015,6 +1128,14 @@ footer {
   .tools-grid { grid-template-columns: 1fr; }
   .proj-images.two-col,
   .proj-images.three-col { grid-template-columns: 1fr; }
+  .chapter-link,
+  .chapter-link.has-thumb {
+    grid-template-columns: 36px 1fr 24px;
+    gap: 16px;
+    padding: 28px 0;
+    align-items: start;
+  }
+  .chapter-thumb { display: none; }
 }
 </style>
 </head>
@@ -1037,8 +1158,8 @@ footer {
 <div id="home" class="page active">
   <section class="hero">
     <div class="hero-eyebrow">Portfolio · 2026</div>
-    <h1 class="hero-name">Surprise<br><em>Thobejane</em></h1>
-    <p class="hero-tagline">Graphic design student exploring digital and interactive design — building visual systems that are clear, considered, and compelling.</p>
+    <h1 class="hero-name">Suprise<br><em>Thobejane</em></h1>
+    <p class="hero-tagline">Integrated Communication Designer working across branding, visual communication, digital design, and 3D.</p>
     <div class="hero-scroll-hint">Selected Work</div>
   </section>
 
@@ -1053,7 +1174,7 @@ footer {
   </section>
 
   <footer>
-    <span class="footer-copy">© 2026 Surprise Thobejane</span>
+    <span class="footer-copy">© 2026 Suprise Thobejane</span>
     <span class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</span>
   </footer>
 </div>
@@ -1065,9 +1186,9 @@ footer {
       <p class="about-eyebrow">About</p>
       <h2 class="about-heading">Design is<br>a way of<br><em>thinking</em></h2>
       <div class="about-bio">
-        <p>I'm a graphic design student with a focus on <strong>visual identity, editorial design, and interactive experiences</strong>. My work is driven by a curiosity about how design communicates ideas across digital and print.</p>
-        <p>I believe the best design is both visually sharp and intentional. From brand systems to poster campaigns, I bring the same commitment to <strong>typography, craft, and concept</strong> to everything I make.</p>
-        <p>Currently based in <strong>Pretoria</strong> and actively seeking an internship starting <strong>June 2026</strong> as part of my WIL (Work Integrated Learning) module.</p>
+        <p>I'm an Integrated Communication Designer focused on <strong>branding, visual communication, digital design, and 3D</strong>. I turn ideas into visual experiences that people can see, use, and remember.</p>
+        <p>I work across speculative design, information design, interaction design, motion design, packaging, and trans-disciplinary campaigns. My approach combines <strong>concept, craft, research, and practical execution</strong> rather than treating design as decoration.</p>
+        <p>I completed my Integrated Communication Design studies at <strong>Tshwane University of Technology (TUT)</strong>. Based in <strong>Pretoria, South Africa</strong>, I'm available for professional opportunities, freelance projects, and full-time positions, including with local studios, agencies, and remote teams.</p>
       </div>
     </div>
     <div class="about-right reveal">
@@ -1109,7 +1230,7 @@ footer {
     </div>
   </div>
   <footer>
-    <span class="footer-copy">© 2026 Surprise Thobejane</span>
+    <span class="footer-copy">© 2026 Suprise Thobejane</span>
     <span class="footer-back-top" onclick="navigate('home')">← Back to work</span>
   </footer>
 </div>
@@ -1119,7 +1240,7 @@ footer {
   <div class="contact-wrap">
     <div class="contact-left reveal">
       <h2 class="big-label">Let's<br><em>talk</em></h2>
-      <p class="contact-intro">I'm a graphic design student based in Pretoria, looking for a WIL internship starting June 2026. If you think my work is a good fit, I'd love to connect.</p>
+      <p class="contact-intro">Based in Pretoria, South Africa. Reach out via email or phone to discuss a project or professional opportunity.</p>
       <div class="contact-links">
         <a href="mailto:surprisethobejane44@gmail.com" class="contact-link-row">
           <span class="contact-link-label">Email</span>
@@ -1129,28 +1250,22 @@ footer {
           <span class="contact-link-label">Phone</span>
           <span class="contact-link-value">069 344 1834 <span class="arrow-icon">↗</span></span>
         </a>
-          <span class="contact-link-value">@surprise.thobejane <span class="arrow-icon">↗</span></span>
-        </a>
-        <a href="#" class="contact-link-row">
-          <span class="contact-link-label">LinkedIn</span>
-          <span class="contact-link-value">Surprise Thobejane <span class="arrow-icon">↗</span></span>
-        </a>
-        <a href="#" class="contact-link-row">
-          <span class="contact-link-label">Behance</span>
-          <span class="contact-link-value">surprisethobejane <span class="arrow-icon">↗</span></span>
+        <a href="https://instagram.com/suprise.thobejane" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+          <span class="contact-link-label">Instagram</span>
+          <span class="contact-link-value">@suprise.thobejane <span class="arrow-icon">↗</span></span>
         </a>
       </div>
     </div>
     <div class="contact-right reveal">
       <div class="availability-card">
         <p class="availability-label">Current Status</p>
-        <div class="availability-status"><span class="status-dot"></span> Seeking a WIL Internship</div>
-        <p class="availability-note">Available from June 2026 as part of my Work Integrated Learning module. Based in Pretoria — open to local studios or remote. Reach out via email or phone.</p>
+        <div class="availability-status"><span class="status-dot"></span> Available for opportunities</div>
+        <p class="availability-note">Available for professional opportunities, freelance projects, and full-time positions. Open to working with local studios, agencies, and remote teams.</p>
       </div>
     </div>
   </div>
   <footer>
-    <span class="footer-copy">© 2026 Surprise Thobejane</span>
+    <span class="footer-copy">© 2026 Suprise Thobejane</span>
     <span class="footer-back-top" onclick="navigate('home')">← Back to work</span>
   </footer>
 </div>
@@ -1158,6 +1273,11 @@ footer {
 <!-- ══════════════════ PROJECT PAGE ══════════════════ -->
 <div id="project" class="page">
   <div id="project-content"></div>
+</div>
+
+<!-- ══════════════════ CHAPTER PAGE ══════════════════ -->
+<div id="exploration" class="page">
+  <div id="exploration-content"></div>
 </div>
 
 <script>
@@ -1170,8 +1290,8 @@ const projects = [
     description: 'A full brand identity system for a real haircare startup — logo, typography, colour, pattern, and applications across print, digital, and merchandise.',
     color: '#2e1c14',
     accent: '#e2725b',
-    thumb: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=900&q=80',
-    heroImg: 'https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1600&q=80',
+    thumb: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/1_c8jpxo.png',
+    heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/1_c8jpxo.png',
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/1_c8jpxo.png',
     mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/2_pcrigy.png',
     mockup3: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/3_kcpovk.png',
@@ -1203,15 +1323,12 @@ const projects = [
     description: 'A competition entry for ROTOCON\'s 30 Under 30 — a print-ready wine label celebrating South African identity through minimalism and premium finishing techniques.',
     color: '#4A0D12',
     accent: '#D4AF37',
-    thumb: 'https://images.unsplash.com/photo-1474722883778-792e7fb1f4b4?w=700&q=80',
-    heroImg: 'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1600&q=80',
-    mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/two_jeyych.png',
-    mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/three_jyxuc4.png',
-    mockup3: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/one_ipv1j9.png',
-    mockup4: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092620/FINAL_MOCKUP_1_REDONE_nlcykf.png',
-    mockup5: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092628/FINAL_MOCKUP_2_REDONE_ntm2sc.png',
-    mockup6: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091274/FINAL_MOCKUP_1_q2oumj.png',
-    mockup7: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092657/FINAL_MOCKUP_2_oqhhle.png',
+    thumb: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/three_jyxuc4.png',
+    heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092620/FINAL_MOCKUP_1_REDONE_nlcykf.png',
+    mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/three_jyxuc4.png',
+    mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/one_ipv1j9.png',
+    mockup3: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092620/FINAL_MOCKUP_1_REDONE_nlcykf.png',
+    mockup4: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092628/FINAL_MOCKUP_2_REDONE_ntm2sc.png',
     context: 'Designed for the ROTOCON 30 Under 30 wine label design competition in partnership with WineLand Media. The brief required a unique, print-ready label demonstrating an understanding of modern finishing techniques including foil stamping, embossing, spot UV varnishing, and die-cutting, alongside strong conceptual thinking and market awareness.',
     goal: 'To design a premium, approachable wine label targeting young adults aged 21 to 30 who are transitioning into wine for the first time. Research showed this demographic selects wine based almost entirely on visual appeal rather than technical wine knowledge, making shelf impact and brand clarity the primary design objectives.',
     role: 'Sole designer across the full project lifecycle: primary research, competitor analysis, user persona development, concept exploration across three distinct directions, design iteration, final label execution across two wine variants (Chenin Blanc and Pinot Noir), 3D mockup production, and print specification documentation.',
@@ -1229,14 +1346,14 @@ const projects = [
     improve: 'The finishing techniques could be pushed further. The current design is well suited to foil stamping on the bird illustration and embossing on the FYNBOS wordmark, but more experimental die-cutting shapes for the label outline itself were not fully explored. An unconventional label shape would demonstrate a deeper understanding of what ROTOCON\'s advanced capabilities actually make possible.',
   },
   {
-    id: 'pubg-stand',
+    id: 'pubg-athena',
     title: 'PUBG Mobile: Skin Design Competition',
     category: 'Character & Concept Design',
     description: 'An Afro-futurist character skin entry for the PUBG Mobile PDP — merging African mysticism, GBV awareness, and the visual language of empowerment.',
     color: '#0A0A0F',
     accent: '#D4AF37',
-    thumb: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=700&q=80',
-    heroImg: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=1600&q=80',
+    thumb: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
+    heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
     mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096222/character_in_colour-01_awbaab.png',
     mockup3: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096269/C2_rukijb.png',
@@ -1245,7 +1362,7 @@ const projects = [
     context: 'Created for the PUBG Mobile PDP (Ptopia Design Project) competition. The brief called for an original character skin that goes beyond standard cosmetics and meaningfully represents culture, narrative, and technical design within the PUBG universe.',
     goal: 'To design a premium, culturally driven character skin that fills a clear gap in the market: authentic African representation in a realistic tactical shooter, executed with enough craft and research to compete at Tencent level.',
     role: 'Sole designer across all four strategic lenses: creative strategist, cultural researcher, technical art direction, and social advocacy lead.',
-    concept: 'STAND is a futuristic female cyborg inspired by Shuri from the Black Panther franchise. Her digital screen head broadcasts a single word in place of a face, shifting the focus from appearance to voice. The black, gold, and electric blue suit merges Afro-futurist aesthetics with tactical gameplay clarity, representing intelligence, resistance, and controlled power.',
+    concept: 'ATHENA is a futuristic female cyborg inspired by Shuri from the Black Panther franchise. Her digital screen head broadcasts a single word in place of a face, shifting the focus from appearance to voice. The black, gold, and electric blue suit merges Afro-futurist aesthetics with tactical gameplay clarity, representing intelligence, resistance, and controlled power.',
     inspiration: 'Afro-futurism as defined by Womack and Eshun, the costume design of Ruth E. Carter in Black Panther, feminist media theory by Mulvey and Gill, and the posthuman cyborg theory of Haraway. Competitor analysis of Destiny 2 also informed how mysticism can be embedded in material logic rather than surface decoration.',
     typog: 'The character name ATHENA and the companion item labels follow PUBG Mobile\'s existing bold, condensed UI typeface system to ensure the skin reads as native to the game world rather than imported from a different visual language.',
     colors: [
@@ -1255,7 +1372,7 @@ const projects = [
       { hex: '#1A1A2E', label: 'Deep Space' },
     ],
     layout: 'The character sheet presents front and back views with a companion grenade item, following PUBG Mobile submission conventions. Silhouette clarity was prioritised throughout so the design remains readable at thumbnail scale during live gameplay.',
-    worked: 'The integration of the STAND screen head is the strongest decision in the project. It removes racial features while simultaneously expressing identity, creating a paradox that is both conceptually sharp and visually distinctive. The companion grenade item also successfully extends the narrative beyond the character itself.',
+    worked: 'The ATHENA screen head is the strongest decision in the project. It removes racial features while simultaneously expressing identity, creating a paradox that is both conceptually sharp and visually distinctive. The companion grenade item also successfully extends the narrative beyond the character itself.',
     improve: 'The Afro-futurism visual language currently leans heavily on colour and technology rather than cultural pattern systems. A deeper exploration of geometric motifs drawn from specific African weaving and beadwork traditions would make the cultural grounding more specific and harder to dismiss as surface level.',
   },
   {
@@ -1287,44 +1404,162 @@ const projects = [
     improve: 'A CMS integration would allow the foundation team to update programs, news, and gallery content independently without needing a developer. A dedicated donate or partner page with a stronger call to action would also improve the site\'s ability to convert visitors into active supporters.',
   },
   {
-    id: 'parallax',
-    title: 'Parallax',
-    category: 'Campaign',
-    description: 'Identity and campaign for a graduate photography exhibition.',
-    color: '#191919',
-    accent: '#F0E44A',
-    thumb: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=700&q=80',
-    heroImg: 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1600&q=80',
-    mockup1: 'https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=800&q=80',
-    mockup2: 'https://images.unsplash.com/photo-1512626120412-faf41adb4874?w=800&q=80',
-    mockup3: 'https://images.unsplash.com/photo-1526657782461-9fe13402a841?w=800&q=80',
-    context: 'A live brief from the graduating Photography department of the Royal College of Art. The exhibition showcased the work of 24 students across three gallery spaces.',
-    goal: 'Create an identity and campaign system flexible enough to represent 24 distinct bodies of work while maintaining visual cohesion across print, digital, and environmental applications.',
-    role: 'Art direction, identity design, print campaign, social assets',
-    concept: 'Parallax — the apparent shift of an object when viewed from different positions — became both title and visual concept. The identity uses double-exposure and layered typography to suggest multiplicity: there is no single way to see any photograph.',
-    inspiration: 'The visual language of analogue photography, photographic contact sheets, and the conceptual photography of Wolfgang Tillmans.',
-    typog: 'A blackletter-inspired display face (heavy, historical, unexpected in a photography context) forced into dialogue with a cold, clinical grotesque for information hierarchy.',
+    id: 'absa-community-shield',
+    title: 'ABSA Community Shield',
+    category: 'Integrated Campaign',
+    description: 'A trans-disciplinary financial-safety concept designed to help users identify and report suspicious accounts before completing a payment.',
+    color: '#861A22',
+    accent: '#E31B23',
+    thumb: '',
+    heroImg: '',
+    mockup1: '',
+    mockup2: '',
+    mockup3: '',
+    context: 'Created for an ABSA design hackathon. The challenge was to propose a fresh idea that could attract one million new customers while improving the banking experience and making financial services feel more accessible and inclusive.',
+    goal: 'Make everyday digital transactions safer by giving users a way to identify, assess, and report suspicious accounts before sending money.',
+    role: 'Concept strategy, service and interaction design, information design, social campaign visuals, interactive prototype, and motion content.',
+    concept: 'Community Shield is a built-in fraud-warning system that turns customer reports into a shared layer of protection. Recipient Check flags accounts with previous reports, Risk Warning explains why an account was flagged, and Adaptive Verification requires risk acknowledgment plus biometric confirmation for flagged transfers.',
+    inspiration: 'The project is grounded in collective trust: a community reporting system should help a person make an informed decision at the moment a transaction matters, without slowing down normal everyday payments.',
+    typog: 'ABSA interface conventions informed the clear, high-contrast typography. Bold headings communicate risk quickly, while concise supporting text explains what has happened and what action is available.',
     colors: [
-      { hex: '#191919', label: 'Studio Black' },
-      { hex: '#F0E44A', label: 'Exposure Yellow' },
-      { hex: '#FDFCF8', label: 'Silver Gelatin' },
-      { hex: '#4A4A4A', label: 'Darkroom' },
+      { hex: '#861A22', label: 'ABSA Burgundy' },
+      { hex: '#E31B23', label: 'Warning Red' },
+      { hex: '#F2F2F2', label: 'Interface Grey' },
+      { hex: '#181818', label: 'System Black' },
     ],
-    layout: 'Exhibition signage used a strict modular grid; digital and print collateral broke it. The tension between order and disruption echoed the theme of parallel perspectives.',
-    worked: 'The identity was well-received by both the students and the visiting public. It held together across a large, complex range of applications and adapted well to each student\'s work.',
-    improve: 'The typographic pairing is bold but occasionally difficult to read at small sizes. The blackletter face should have been used more sparingly — it overwhelmed some supporting materials.',
+    layout: 'The interface is designed around three moments: check a recipient, understand the risk, and choose whether to continue. Community reporting appears after completed transactions, allowing information to build trust for future payments.',
+    worked: 'The strongest outcome is the combination of clear risk communication and low-friction reporting. The concept protects users through shared context rather than relying only on a single system-generated warning.',
+    improve: 'Future development would test alert language, false-positive handling, and reporting privacy. A moderated and evidence-aware system would be essential to prevent misleading or harmful account accusations.',
   },
 ];
+
+const explorations = {
+  'pubg-athena': [
+    {
+      id: 'comic',
+      title: 'ATHENA: Comic Publication',
+      preview: '',
+      intro: 'Explore how the character moves beyond a skin sheet through a six-page visual narrative.',
+      context: 'The PUBG brief challenged us to expand the ATHENA character into a short comic book. The publication needed a six-page minimum, a clear story arc, consistent visual style, readable typography, and carefully structured panels.',
+      rationale: 'Visual storytelling had to do more than decorate the character. The comic uses a controlled sequence of panels, repeated visual motifs, and clear hierarchy to explain ATHENA as a character while preserving the identity established in the original design.',
+      closing: 'The publication turns the character concept into a readable world, giving the suit, screen face, and narrative purpose a place beyond the game skin.',
+      images: ['','']
+    },
+    {
+      id: 'interaction',
+      title: 'In-Game Skin Interaction',
+      preview: '',
+      intro: 'Open the three-screen interaction designed to preview, select, purchase, and confirm ATHENA.',
+      context: 'The brief required the existing PUBG character design to become a clear in-game experience. The interaction was limited to three core screens: character selection or skin purchase, confirmation, and the final result.',
+      rationale: 'The interface carries established PUBG cues while giving the ATHENA skin a distinct visual identity. Available currency, skin tier and name, purchase controls, level information, preview, confirmation, and final acquisition feedback are arranged to keep the decision legible within the brief\'s three-screen limit.',
+      closing: 'The interaction demonstrates how the character can operate as a usable game asset, from preview and purchase through to visual confirmation.',
+      images: ['','','']
+    },
+    {
+      id: '3d',
+      title: 'ATHENA in 3D',
+      preview: '',
+      intro: 'View the 3D translation of form, proportions, materials, and surface detail.',
+      context: 'The final expansion brief asked for ATHENA to move beyond 2D concept art. The 3D work had to explore form, proportions, materials, and surface details while remaining faithful to the original visual identity.',
+      rationale: 'The 3D presentation considers the character as a complete playable object rather than an illustration. Surface finish, silhouette, and detail placement are evaluated by how clearly they hold the costume\'s identity from a rotating view.',
+      closing: 'The 360-degree treatment completes the character system by testing whether ATHENA remains recognisable beyond a static sheet.',
+      images: ['']
+    }
+  ],
+  'fynbos': [
+    {
+      id: 'interaction',
+      title: 'FYNBOS Wine Promotion',
+      preview: '',
+      intro: 'Follow the interactive promotion from advertisement to purchase decision.',
+      context: 'The FYNBOS extension brief created a simple wine promotion that takes the user from an advert to a decision. Each response had to lead to a clear outcome while keeping the complete experience within three clicks.',
+      rationale: 'The interaction preserves the label\'s botanical and premium character while simplifying the conversion path. The user sees the promotion, considers the offer, and reaches an outcome without an unnecessarily complex sequence.',
+      closing: 'The promotion translates the label identity into a compact user journey with clear choices and immediate feedback.',
+      images: ['','']
+    },
+    {
+      id: 'packaging',
+      title: 'FYNBOS Picnic Packaging',
+      preview: '',
+      intro: 'Discover the sustainable packaging concept created to carry the complete picnic experience.',
+      context: 'The packaging brief extended the existing wine label into a complete experience. The sustainable picnic box had to hold a bottle, glasses, and picnic essentials in one compact, practical, and realistic package.',
+      rationale: 'The concept connects the wine to the botanical garden setting. Carrying ease, compact construction, and the relationship between bottle, label, and picnic elements were considered alongside the existing FYNBOS visual language.',
+      closing: 'The packaging extends the project beyond shelf presentation and makes the wine\'s South African origin part of a tangible outdoor experience.',
+      images: ['']
+    },
+    {
+      id: '3d',
+      title: 'FYNBOS Bottle in 3D',
+      preview: '',
+      intro: 'See the bottle label brought into a 360-degree 3D presentation.',
+      context: 'The final ROTOCON brief asked for the FYNBOS label to be brought into 3D through an animated camera orbit. The presentation needed to reveal the bottle and label consistently from every angle.',
+      rationale: 'The 3D setup tests the label as a surface rather than a flat composition. It considers how the central Cape Sugarbird, type hierarchy, and variant colour remain clear across the full bottle.',
+      closing: 'The rotation shows the print-ready identity in use, connecting the flat label design to its physical form.',
+      images: ['']
+    }
+  ],
+  'absa-community-shield': [
+    {
+      id: 'campaign',
+      title: 'Community Shield Campaign',
+      preview: '',
+      intro: 'See how the safety feature is communicated across an accessible social campaign.',
+      context: 'The ABSA brief required a social media campaign that explains Community Shield, an in-app feature designed to help users protect themselves from payment scams.',
+      rationale: 'The campaign uses interface elements and direct messaging to explain the feature in sequence. Visuals clarify how Recipient Check, risk warnings, and community reporting help users recognise a concern before completing a payment.',
+      closing: 'The campaign makes the service understandable outside the banking app while reinforcing that safer choices should remain fast and clear.',
+      images: ['','','']
+    },
+    {
+      id: 'interaction',
+      title: 'Community Shield Interface',
+      preview: '',
+      intro: 'Explore the recipient-check flow and risk decision behind Community Shield.',
+      context: 'Community Shield needed to turn reports into a useful layer of protection at the moment a user is preparing to send money.',
+      rationale: 'The interface presents recipient flags, a clear explanation of the risk, and adaptive verification for flagged transfers. The sequence is designed to give the user enough information to decide whether to continue without disrupting normal transactions.',
+      closing: 'The interaction shows Community Shield as both a warning system and a shared source of trust, with community reporting extending the information over time.',
+      images: ['','']
+    }
+  ]
+};
 
 let currentProject = null;
 
 /* ─── Navigation ─── */
-function navigate(page, projectId) {
+function navigate(page, projectId, explorationId) {
+  const hash = page === 'project'
+    ? `#project/${projectId}`
+    : page === 'exploration'
+      ? `#exploration/${projectId}/${explorationId}`
+      : `#${page}`;
+  if (window.location.hash === hash) {
+    transitionTo(page, projectId, explorationId);
+    return;
+  }
+  window.location.hash = hash;
+}
+
+function routeFromHash() {
+  const [page, projectId, explorationId] = window.location.hash.slice(1).split('/');
+  if (page === 'exploration' &&
+      projects.some(project => project.id === projectId) &&
+      explorations[projectId]?.some(item => item.id === explorationId)) {
+    return { page, projectId, explorationId };
+  }
+  if (page === 'project' && projects.some(project => project.id === projectId)) {
+    return { page, projectId };
+  }
+  if (page === 'about' || page === 'contact' || page === 'home') {
+    return { page };
+  }
+  return { page: 'home' };
+}
+
+function transitionTo(page, projectId, explorationId) {
   const curtain = document.getElementById('curtain');
   curtain.className = 'page-transition entering';
 
   setTimeout(() => {
-    showPage(page, projectId);
+    showPage(page, projectId, explorationId);
     curtain.className = 'page-transition exiting';
     updateNav(page);
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1332,13 +1567,21 @@ function navigate(page, projectId) {
   }, 400);
 }
 
-function showPage(page, projectId) {
+window.addEventListener('hashchange', () => {
+  const route = routeFromHash();
+  transitionTo(route.page, route.projectId, route.explorationId);
+});
+
+function showPage(page, projectId, explorationId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(page).classList.add('active');
 
   if (page === 'project' && projectId) {
     renderProject(projectId);
     currentProject = projectId;
+  }
+  if (page === 'exploration' && projectId && explorationId) {
+    renderExploration(projectId, explorationId);
   }
   // Trigger reveals
   setTimeout(initReveal, 100);
@@ -1499,6 +1742,30 @@ function renderProject(id) {
             <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
           </div>
         </div>
+        ` : p.id === 'fynbos' && p.mockup4 ? `
+        <!-- ROTOCON 4-Image Layout -->
+        <div class="proj-images two-col" style="margin-bottom:24px; gap:20px; align-items:stretch;">
+          <div class="proj-img-wrap" style="aspect-ratio:3/4;" onclick="openLightbox('${p.mockup1}', 'Mockup 1 / 4')">
+            <img src="${p.mockup1}" alt="Mockup 1" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+          </div>
+          <div class="proj-img-wrap" style="aspect-ratio:3/4;" onclick="openLightbox('${p.mockup2}', 'Mockup 2 / 4')">
+            <img src="${p.mockup2}" alt="Mockup 2" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+          </div>
+        </div>
+        <div class="proj-images" style="margin-bottom:24px;">
+          <div class="proj-img-wrap" style="aspect-ratio:16/10;" onclick="openLightbox('${p.mockup3}', 'Mockup 3 / 4')">
+            <img src="${p.mockup3}" alt="Mockup 3" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+          </div>
+        </div>
+        <div class="proj-images">
+          <div class="proj-img-wrap" style="aspect-ratio:16/10;" onclick="openLightbox('${p.mockup4}', 'Mockup 4 / 4')">
+            <img src="${p.mockup4}" alt="Mockup 4" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
+            <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+          </div>
+        </div>
         ` : p.mockup8 ? `
         <!-- 8-Image Gallery (16:9 Layout) -->
         <!-- Row 1: Full-width hero showcase -->
@@ -1623,9 +1890,31 @@ function renderProject(id) {
         `}
       </section>
 
+      ${explorations[p.id] ? `
+      <!-- Connected exploration -->
+      <section class="proj-section reveal">
+        <p class="proj-section-label">05 — Further Stages</p>
+        <h2 class="proj-heading">Explore the <em>brief further</em></h2>
+        <p class="proj-text chapter-intro">More stages that grew out of the original ${p.category.toLowerCase()} brief. Open one to see the problem, the decisions behind it, and the supporting work.</p>
+        <div class="chapter-list">
+          ${explorations[p.id].map((chapter, index) => `
+          <article class="chapter-link${chapter.preview ? ' has-thumb' : ''}" role="link" tabindex="0" onclick="navigate('exploration','${p.id}','${chapter.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('exploration','${p.id}','${chapter.id}')}">
+            <span class="chapter-number">${String(index + 1).padStart(2,'0')}</span>
+            <div>
+              <h3 class="chapter-name">${chapter.title}</h3>
+              <p class="chapter-blurb">${chapter.intro}</p>
+            </div>
+            ${chapter.preview ? `<img class="chapter-thumb" src="${chapter.preview}" alt="${chapter.title}" loading="lazy" />` : ''}
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+          </article>
+          `).join('')}
+        </div>
+      </section>
+      ` : ''}
+
       <!-- Reflection -->
       <section class="proj-section reveal">
-        <p class="proj-section-label">05 — Reflection</p>
+        <p class="proj-section-label">${explorations[p.id] ? '06' : '05'} — Reflection</p>
         <div class="reflection-grid">
           <div class="reflection-card">
             <p class="reflection-card-label">What worked well</p>
@@ -1667,8 +1956,119 @@ function renderProject(id) {
     </div>
 
     <footer>
-      <span class="footer-copy">© 2026 Surprise Thobejane</span>
+      <span class="footer-copy">© 2026 Suprise Thobejane</span>
       <span class="footer-back-top" onclick="navigate('home')">← All Projects</span>
+    </footer>
+  `;
+}
+
+function renderExploration(projectId, explorationId) {
+  const parent = projects.find(project => project.id === projectId);
+  const list = explorations[projectId] || [];
+  const chapterIndex = list.findIndex(item => item.id === explorationId);
+  const chapter = list[chapterIndex];
+  if (!parent || !chapter) return;
+
+  const prevChapter = list[chapterIndex - 1];
+  const nextChapter = list[chapterIndex + 1];
+  const heroSrc = chapter.preview || parent.heroImg || '';
+  const safeTitle = chapter.title.replace(/'/g, "\\'");
+  const total = chapter.images.length;
+
+  const tile = (src, i, wide) => src ? `
+    <div class="proj-img-wrap" style="aspect-ratio:auto;" onclick="openLightbox('${src}', '${safeTitle} ${i + 1} / ${total}')">
+      <img src="${src}" alt="${chapter.title} ${i + 1}" loading="lazy" style="width:100%;height:auto;object-fit:contain;" />
+      <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+    </div>` : `
+    <div class="exploration-placeholder${wide ? ' wide' : ''}" role="img" aria-label="${chapter.title} image placeholder ${i + 1}">
+      Image placeholder ${String(i + 1).padStart(2, '0')}
+    </div>`;
+
+  let gallery;
+  if (total === 1) {
+    gallery = `<div class="proj-images">${tile(chapter.images[0], 0, true)}</div>`;
+  } else if (total === 3) {
+    gallery = `
+      <div class="proj-images">${tile(chapter.images[0], 0, true)}</div>
+      <div class="proj-images two-col">${tile(chapter.images[1], 1)}${tile(chapter.images[2], 2)}</div>`;
+  } else {
+    gallery = `<div class="proj-images two-col">${chapter.images.map((img, i) => tile(img, i)).join('')}</div>`;
+  }
+
+  const prevBlock = prevChapter ? `
+      <div class="proj-nav-item" onclick="navigate('exploration','${parent.id}','${prevChapter.id}')">
+        <span class="proj-nav-arrow">←</span>
+        <div>
+          <p class="proj-nav-dir">Previous stage</p>
+          <p class="proj-nav-name">${prevChapter.title}</p>
+        </div>
+      </div>` : `
+      <div class="proj-nav-item" onclick="navigate('project','${parent.id}')">
+        <span class="proj-nav-arrow">←</span>
+        <div>
+          <p class="proj-nav-dir">Back to project</p>
+          <p class="proj-nav-name">${parent.title}</p>
+        </div>
+      </div>`;
+  const nextBlock = nextChapter ? `
+      <div class="proj-nav-item" onclick="navigate('exploration','${parent.id}','${nextChapter.id}')" style="text-align:right;flex-direction:row-reverse;">
+        <span class="proj-nav-arrow">→</span>
+        <div>
+          <p class="proj-nav-dir">Next stage</p>
+          <p class="proj-nav-name">${nextChapter.title}</p>
+        </div>
+      </div>` : '<div></div>';
+
+  document.getElementById('exploration-content').innerHTML = `
+    <section class="project-hero exploration-hero${heroSrc ? '' : ' no-img'}">
+      ${heroSrc ? `<img class="project-hero-img" src="${heroSrc}" alt="${chapter.title}" />
+      <div class="project-hero-overlay"></div>` : ''}
+      <div class="project-hero-content">
+        <p class="project-hero-category exploration-back" onclick="navigate('project','${parent.id}')">← Back to ${parent.title}</p>
+        <h1 class="project-hero-title">${chapter.title}</h1>
+        <p class="project-hero-desc">${chapter.intro}</p>
+      </div>
+    </section>
+
+    <div class="project-body">
+      <section class="proj-section">
+        <p class="proj-section-label">01 — Context</p>
+        <div class="proj-columns">
+          <div>
+            <h2 class="proj-heading">The <em>Brief</em></h2>
+            <div class="proj-text"><p>${chapter.context}</p></div>
+          </div>
+          <div>
+            <h2 class="proj-heading">Design <em>Decisions</em></h2>
+            <div class="proj-text"><p>${chapter.rationale}</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="proj-section reveal">
+        <p class="proj-section-label">02 — Visuals</p>
+        ${gallery}
+      </section>
+
+      <section class="proj-section reveal">
+        <p class="proj-section-label">03 — Outcome</p>
+        <h2 class="proj-heading">The <em>Outcome</em></h2>
+        <div class="proj-text"><p>${chapter.closing}</p></div>
+      </section>
+    </div>
+
+    <div class="proj-nav">
+      ${prevBlock}
+      <span class="proj-nav-back" onclick="navigate('home')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1"/><line x1="4" y1="7" x2="10" y2="7" stroke="currentColor" stroke-width="1"/><line x1="7" y1="4" x2="7" y2="10" stroke="currentColor" stroke-width="1"/></svg>
+        All Projects
+      </span>
+      ${nextBlock}
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2026 Suprise Thobejane</span>
+      <span class="footer-back-top" onclick="navigate('project','${parent.id}')">← ${parent.title}</span>
     </footer>
   `;
 }
@@ -1735,7 +2135,7 @@ function initCursor() {
   animate();
   
   // Hover effects for interactive elements
-  const hoverElements = document.querySelectorAll('a, button, .project-card, .nav-link, .contact-link-row, .proj-nav-item, .proj-nav-back, .footer-back-top, .skill-tag, .lightbox');
+  const hoverElements = document.querySelectorAll('a, button, .project-card, .nav-link, .contact-link-row, .proj-nav-item, .chapter-link, .exploration-back, .proj-nav-back, .footer-back-top, .skill-tag, .lightbox');
   
   hoverElements.forEach(element => {
     element.addEventListener('mouseenter', () => {
@@ -1811,6 +2211,9 @@ function closeLightbox(e) {
 renderCards();
 initReveal();
 initCursor();
+const initialRoute = routeFromHash();
+showPage(initialRoute.page, initialRoute.projectId, initialRoute.explorationId);
+updateNav(initialRoute.page);
 </script>
 </body>
 </html>
