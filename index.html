@@ -984,6 +984,129 @@ nav.scrolled {
   outline-offset: 6px;
 }
 
+/* Comic flipbook */
+.fb-wrap { color: inherit; }
+.fb-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+}
+.fb-stage:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
+.fb-book {
+  position: relative;
+  width: var(--fb-bw, 600px);
+  height: var(--fb-ph, 450px);
+  perspective: 2200px;
+  transform: translateX(var(--fb-shift, 0px));
+  transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.fb-leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.fb-double .fb-leaf { left: 50%; width: 50%; }
+.fb-single .fb-leaf { left: 0; width: 100%; }
+.fb-leaf.fb-flip { transform: rotateY(-180deg); }
+.fb-leaf.fb-turning { z-index: 100 !important; }
+.fb-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+.fb-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.fb-back { transform: rotateY(180deg); }
+.fb-single .fb-back { display: none; }
+.fb-face::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+.fb-front::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.28), transparent 12%); }
+.fb-back::after { background: linear-gradient(to left, rgba(0, 0, 0, 0.28), transparent 12%); }
+.fb-face::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+}
+.fb-leaf.fb-turning .fb-face::before { animation: fb-shade 0.9s ease; }
+@keyframes fb-shade { 50% { opacity: 0.4; } }
+.fb-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 8px;
+}
+.fb-count {
+  min-width: 170px;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.fb-bar button {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  line-height: 1;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.fb-bar button:hover:not(:disabled) { transform: scale(1.1); }
+.fb-bar button:active:not(:disabled) { transform: scale(0.95); }
+.fb-bar button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.fb-bar button:disabled { opacity: 0.3; cursor: default; }
+.fb-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.fb-thumbs button {
+  width: 54px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #fff;
+  opacity: 0.55;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
+}
+.fb-thumbs button:hover { opacity: 0.9; transform: translateY(-2px); }
+.fb-thumbs button.fb-cur { border-color: currentColor; opacity: 1; }
+.fb-thumbs img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .fb-leaf, .fb-book { transition-duration: 0.01s; }
+  .fb-leaf.fb-turning .fb-face::before { animation: none; }
+}
+
 /* Exploration (chapter) pages: built from the project page system */
 .exploration-hero {
   height: 78vh;
@@ -1678,7 +1801,22 @@ const explorations = {
       context: 'The PUBG brief challenged us to expand the ATHENA character into a short comic book. The publication needed a six-page minimum, a clear story arc, consistent visual style, readable typography, and carefully structured panels.',
       rationale: 'Visual storytelling had to do more than decorate the character. The comic uses a controlled sequence of panels, repeated visual motifs, and clear hierarchy to explain ATHENA as a character while preserving the identity established in the original design.',
       closing: 'The publication turns the character concept into a readable world, giving the suit, screen face, and narrative purpose a place beyond the game skin.',
-      images: ['','']
+      images: [
+        'assets/pubg-athena-comic/page-01.jpg',
+        'assets/pubg-athena-comic/page-02.jpg',
+        'assets/pubg-athena-comic/page-03.jpg',
+        'assets/pubg-athena-comic/page-04.jpg',
+        'assets/pubg-athena-comic/page-05.jpg',
+        'assets/pubg-athena-comic/page-06.jpg'
+      ],
+      imageAlts: [
+        'Comic cover: ATHENA stands against the words Save the Weak.',
+        'Eve watches a syndicate from a rooftop and studies its movements.',
+        'Eve drops into a fight as the syndicate turns on her.',
+        'Eve wins the fight; the syndicate scatters.',
+        'Eve walks back into the shadows after the fight.',
+        'ATHENA character art beside the comic story introduction.'
+      ]
     },
     {
       id: 'interaction',
@@ -1752,12 +1890,12 @@ const explorations = {
         'Maximum protection campaign animation with a red shield outline.'
       ],
       images: [
-        'assets/absa-community-shield/community-shield-motion-01.gif',
-        'assets/absa-community-shield/shield-campaign-protects.png',
-        'assets/absa-community-shield/shield-campaign-stronger-together.png',
-        'assets/absa-community-shield/shield-campaign-know-before-send.png',
-        'assets/absa-community-shield/shield-campaign-community-shield.png',
-        'assets/absa-community-shield/community-shield-motion-02.gif'
+        'assets/absa-community-shield/community-shield-motion-01.webp',
+        'assets/absa-community-shield/shield-campaign-protects.webp',
+        'assets/absa-community-shield/shield-campaign-stronger-together.webp',
+        'assets/absa-community-shield/shield-campaign-know-before-send.webp',
+        'assets/absa-community-shield/shield-campaign-community-shield.webp',
+        'assets/absa-community-shield/community-shield-motion-02.webp'
       ]
     },
     {
@@ -1779,6 +1917,7 @@ const explorations = {
 
 let currentProject = null;
 let campaignGalleryCleanup = null;
+let comicFlipbookCleanup = null;
 
 /* ─── Navigation ─── */
 function navigate(page, projectId, explorationId) {
@@ -1832,6 +1971,10 @@ function showPage(page, projectId, explorationId) {
   if (!(page === 'exploration' && projectId === 'absa-community-shield' && explorationId === 'campaign') && campaignGalleryCleanup) {
     campaignGalleryCleanup();
     campaignGalleryCleanup = null;
+  }
+  if (!(page === 'exploration' && projectId === 'pubg-athena' && explorationId === 'comic') && comicFlipbookCleanup) {
+    comicFlipbookCleanup();
+    comicFlipbookCleanup = null;
   }
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(page).classList.add('active');
@@ -2261,6 +2404,20 @@ function renderExploration(projectId, explorationId) {
           </div>
         </div>
       </section>`;
+  } else if (projectId === 'pubg-athena' && explorationId === 'comic') {
+    gallery = `
+      <section class="fb-wrap">
+        <ol class="fb-source" hidden>
+          ${chapter.images.map((src, i) => `<li><img src="${src}" alt="${chapter.imageAlts[i]}"></li>`).join('')}
+        </ol>
+        <div class="fb-stage" tabindex="0" aria-label="Comic book. Click the left or right side, swipe, or use the arrow keys to turn pages."></div>
+        <div class="fb-bar">
+          <button type="button" class="fb-prev" aria-label="Previous page">&larr;</button>
+          <span class="fb-count" aria-live="polite"></span>
+          <button type="button" class="fb-next" aria-label="Next page">&rarr;</button>
+        </div>
+        <div class="fb-thumbs"></div>
+      </section>`;
   } else if (total === 1) {
     gallery = `<div class="proj-images">${tile(chapter.images[0], 0, true)}</div>`;
   } else if (total === 3) {
@@ -2373,10 +2530,245 @@ function renderExploration(projectId, explorationId) {
   `;
   if (projectId === 'absa-community-shield' && explorationId === 'campaign') {
     initCampaignSlices(explorationContent.querySelector('.pp-slices'));
+  } else if (projectId === 'pubg-athena' && explorationId === 'comic') {
+    if (comicFlipbookCleanup) comicFlipbookCleanup();
+    initComicFlipbook(explorationContent.querySelector('.fb-wrap'));
   } else if (campaignGalleryCleanup) {
     campaignGalleryCleanup();
     campaignGalleryCleanup = null;
   }
+}
+
+function initComicFlipbook(wrap) {
+  if (!wrap) return;
+  const stage = wrap.querySelector('.fb-stage');
+  const srcImgs = Array.from(wrap.querySelectorAll('.fb-source img'));
+  const prevBtn = wrap.querySelector('.fb-prev');
+  const nextBtn = wrap.querySelector('.fb-next');
+  const count = wrap.querySelector('.fb-count');
+  const thumbs = wrap.querySelector('.fb-thumbs');
+  const pageCount = srcImgs.length;
+  if (pageCount < 2) return;
+
+  const pages = srcImgs.map(image => ({
+    src: image.getAttribute('src'),
+    alt: image.getAttribute('alt') || ''
+  }));
+  const turnMs = 900;
+  const listeners = [];
+  let ratio = 0.65;
+  let mode = '';
+  let book = null;
+  let leaves = [];
+  let state = 0;
+  let pageWidth = 0;
+  let pageHeight = 0;
+  let resizeObserver = null;
+
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  const maxState = () => {
+    if (mode === 'single') return pageCount - 1;
+    const leafCount = Math.ceil(pageCount / 2);
+    return pageCount % 2 === 0 ? leafCount : leafCount - 1;
+  };
+  const leftPage = currentState => mode === 'single' ? currentState : (currentState === 0 ? 0 : 2 * currentState - 1);
+  const stateForPage = page => mode === 'single' ? clamp(page, 0, pageCount - 1) : clamp(Math.ceil(page / 2), 0, maxState());
+
+  function addListener(target, type, listener, options) {
+    target.addEventListener(type, listener, options);
+    listeners.push(() => target.removeEventListener(type, listener, options));
+  }
+
+  function makeFace(className, page) {
+    const face = document.createElement('div');
+    face.className = `fb-face ${className}`;
+    if (page) {
+      const image = document.createElement('img');
+      image.src = page.src;
+      image.alt = page.alt;
+      image.draggable = false;
+      face.appendChild(image);
+    }
+    return face;
+  }
+
+  function shift() {
+    if (mode !== 'double') return 0;
+    if (state === 0) return -pageWidth / 2;
+    if (state === maxState() && pageCount % 2 === 0) return pageWidth / 2;
+    return 0;
+  }
+
+  function sizeBook() {
+    const width = wrap.clientWidth - 20;
+    if (width <= 0) return;
+    const maxHeight = Math.min(window.innerHeight * 0.8, 900);
+    pageHeight = mode === 'double'
+      ? Math.min(maxHeight, width / (2 * ratio))
+      : Math.min(maxHeight, width / ratio);
+    pageWidth = pageHeight * ratio;
+    stage.style.setProperty('--fb-ph', `${pageHeight}px`);
+    stage.style.setProperty('--fb-bw', `${mode === 'double' ? pageWidth * 2 : pageWidth}px`);
+    if (book) book.style.setProperty('--fb-shift', `${shift()}px`);
+  }
+
+  function build(nextMode) {
+    mode = nextMode;
+    stage.innerHTML = '';
+    book = document.createElement('div');
+    book.className = `fb-book ${mode === 'double' ? 'fb-double' : 'fb-single'}`;
+    leaves = [];
+    const leafCount = mode === 'double' ? Math.ceil(pageCount / 2) : pageCount;
+    for (let index = 0; index < leafCount; index += 1) {
+      const leaf = document.createElement('div');
+      leaf.className = 'fb-leaf';
+      if (mode === 'double') {
+        leaf.appendChild(makeFace('fb-front', pages[2 * index]));
+        leaf.appendChild(makeFace('fb-back', pages[2 * index + 1] || null));
+      } else {
+        leaf.appendChild(makeFace('fb-front', pages[index]));
+      }
+      book.appendChild(leaf);
+      leaves.push(leaf);
+    }
+    stage.appendChild(book);
+    sizeBook();
+    apply(state, state);
+  }
+
+  function markTurning(leaf) {
+    if (!leaf) return;
+    leaf.classList.add('fb-turning');
+    clearTimeout(leaf.turnTimer);
+    leaf.turnTimer = setTimeout(() => leaf.classList.remove('fb-turning'), turnMs);
+  }
+
+  function apply(from, to) {
+    const total = leaves.length;
+    leaves.forEach((leaf, index) => {
+      const flipped = index < to;
+      leaf.classList.toggle('fb-flip', flipped);
+      leaf.style.zIndex = flipped ? index + 1 : total - index;
+    });
+    for (let index = Math.min(from, to); index < Math.max(from, to); index += 1) {
+      markTurning(leaves[index]);
+    }
+    if (book) book.style.setProperty('--fb-shift', `${shift()}px`);
+  }
+
+  function visiblePages() {
+    if (mode === 'single') return [state];
+    const visible = [];
+    if (state > 0) visible.push(2 * state - 1);
+    if (2 * state < pageCount) visible.push(2 * state);
+    return visible;
+  }
+
+  function updateUI() {
+    const visible = visiblePages();
+    count.textContent = visible.length === 2
+      ? `Pages ${visible[0] + 1} and ${visible[1] + 1} of ${pageCount}`
+      : `Page ${visible[0] + 1} of ${pageCount}`;
+    prevBtn.disabled = state === 0;
+    nextBtn.disabled = state === maxState();
+    thumbs.querySelectorAll('button').forEach((button, index) => {
+      button.classList.toggle('fb-cur', visible.includes(index));
+    });
+  }
+
+  function setState(nextState) {
+    const next = clamp(nextState, 0, maxState());
+    if (next === state) return;
+    const previous = state;
+    state = next;
+    apply(previous, state);
+    updateUI();
+  }
+
+  pages.forEach((page, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Go to page ${index + 1}`);
+    const image = document.createElement('img');
+    image.src = page.src;
+    image.alt = '';
+    button.appendChild(image);
+    addListener(button, 'click', () => setState(stateForPage(index)));
+    thumbs.appendChild(button);
+  });
+
+  addListener(prevBtn, 'click', () => setState(state - 1));
+  addListener(nextBtn, 'click', () => setState(state + 1));
+  addListener(stage, 'keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setState(state + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+
+  let startX = 0;
+  let startY = 0;
+  let pointerDown = false;
+  addListener(stage, 'pointerdown', event => {
+    pointerDown = true;
+    startX = event.clientX;
+    startY = event.clientY;
+  });
+  addListener(stage, 'pointerup', event => {
+    if (!pointerDown) return;
+    pointerDown = false;
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
+    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      setState(state + (deltaX < 0 ? 1 : -1));
+    } else if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8 && book) {
+      const bounds = book.getBoundingClientRect();
+      const midpoint = mode === 'double' ? bounds.left + bounds.width / 2 : bounds.left + bounds.width * 0.35;
+      setState(state + (event.clientX < midpoint ? -1 : 1));
+    }
+  });
+  addListener(stage, 'pointercancel', () => { pointerDown = false; });
+
+  function layout() {
+    const nextMode = wrap.clientWidth >= 720 ? 'double' : 'single';
+    if (nextMode !== mode) {
+      const currentPage = mode ? leftPage(state) : 0;
+      mode = nextMode;
+      state = stateForPage(currentPage);
+      build(nextMode);
+      updateUI();
+    } else {
+      sizeBook();
+    }
+  }
+
+  function readRatio() {
+    const image = srcImgs[0];
+    if (image.naturalWidth && image.naturalHeight) {
+      ratio = image.naturalWidth / image.naturalHeight;
+      layout();
+    }
+  }
+
+  if (srcImgs[0].complete) {
+    readRatio();
+  } else {
+    addListener(srcImgs[0], 'load', readRatio, { once: true });
+  }
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(layout);
+    resizeObserver.observe(wrap);
+  }
+  addListener(window, 'resize', layout);
+
+  layout();
+  updateUI();
+  comicFlipbookCleanup = () => {
+    if (resizeObserver) resizeObserver.disconnect();
+    listeners.forEach(removeListener => removeListener());
+    leaves.forEach(leaf => clearTimeout(leaf.turnTimer));
+    comicFlipbookCleanup = null;
+  };
 }
 
 function initCampaignSlices(section) {
