@@ -739,6 +739,185 @@ nav.scrolled {
 }
 .proj-img-wrap:hover img { transform: scale(1.03); }
 
+/* ─── PRINT WORK COLLECTION ─── */
+.print-collection-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 150px 56px 80px;
+}
+.print-collection-header {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+}
+.print-collection-eyebrow,
+.print-project-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.print-collection-title {
+  margin: 14px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 8vw, 104px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.print-collection-title em {
+  color: var(--accent);
+  font-weight: 300;
+}
+.print-collection-intro {
+  max-width: 560px;
+  color: var(--ink-dim);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+.print-work-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--border);
+}
+.print-work-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.print-work-filter {
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.print-work-filter:hover,
+.print-work-filter[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+.print-work-filters { scrollbar-width: none; }
+.print-work-filters::-webkit-scrollbar { display: none; }
+.print-work-filter:focus-visible,
+.print-work-image:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.print-work-count {
+  flex: 0 0 auto;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.print-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  padding-top: 28px;
+}
+.print-project-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.print-project-card[hidden] { display: none; }
+.print-project-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  background: var(--card-bg);
+}
+.print-project-card[data-image-count="1"] .print-project-media {
+  grid-template-columns: 1fr;
+}
+.print-project-card[data-image-count="3"] .print-work-image-wrap:first-child {
+  grid-column: span 2;
+}
+.print-work-image-wrap { min-width: 0; }
+.print-work-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  cursor: zoom-in;
+}
+.print-work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+.print-work-image:hover img,
+.print-work-image:focus-visible img {
+  transform: scale(1.035);
+}
+.print-work-image-action {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  background: rgba(14, 14, 12, 0.78);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.print-work-image:hover .print-work-image-action,
+.print-work-image:focus-visible .print-work-image-action {
+  opacity: 1;
+}
+.print-work-image-stage {
+  display: block;
+  padding: 8px 3px 2px;
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.print-project-info {
+  padding: 20px 22px 24px;
+}
+.print-project-title {
+  margin: 7px 0 6px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.print-project-description {
+  max-width: 500px;
+  color: var(--ink-dim);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
 /* Zoom Icon Overlay */
 .proj-img-wrap {
   position: relative;
@@ -1478,6 +1657,7 @@ footer {
   .proj-nav { padding: 40px 28px; }
   footer { padding: 28px; }
   .proj-images.three-col { grid-template-columns: 1fr 1fr; }
+  .print-collection-page { padding: 128px 28px 64px; }
 }
 @media (max-width: 600px) {
   .project-grid { grid-template-columns: 1fr; }
@@ -1494,6 +1674,35 @@ footer {
     align-items: start;
   }
   .chapter-thumb { display: none; }
+  .print-collection-page { padding: 112px 18px 48px; }
+  .print-work-toolbar { align-items: stretch; flex-direction: column; gap: 14px; }
+  .print-work-filters {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -18px;
+    padding: 2px 18px 8px 0;
+    overscroll-behavior-x: contain;
+  }
+  .print-work-filter { flex: 0 0 auto; white-space: nowrap; }
+  .print-project-grid { grid-template-columns: 1fr; gap: 18px; }
+  .print-project-info { padding: 18px 18px 21px; }
+  .print-work-project-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 28px 18px;
+  }
+  .print-work-project-nav .proj-nav-back { display: none; }
+  .print-work-project-nav .proj-nav-item { min-width: 0; gap: 8px; }
+  .print-work-project-nav .proj-nav-item > div { min-width: 0; }
+  .print-work-project-nav .proj-nav-name {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .print-work-project-nav .proj-nav-arrow { font-size: 22px; }
 }
 
 .ph-wrap{
@@ -2251,7 +2460,7 @@ const projects = [
     description: 'A competition entry for ROTOCON\'s 30 Under 30 — a print-ready wine label celebrating South African identity through minimalism and premium finishing techniques.',
     color: '#4A0D12',
     accent: '#D4AF37',
-    thumb: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/three_jyxuc4.png',
+    thumb: 'assets/rotocon/white-wine-foiling.webp',
     heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092620/FINAL_MOCKUP_1_REDONE_nlcykf.png',
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/three_jyxuc4.png',
     mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/one_ipv1j9.png',
@@ -2285,8 +2494,6 @@ const projects = [
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
     mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096222/character_in_colour-01_awbaab.png',
     mockup3: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096269/C2_rukijb.png',
-    mockup4: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/v1778100883/pubg_2_v7kzpt.png',
-    mockup5: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/v1778100884/pubg_1_ehr8ig.png',
     context: 'Created for the PUBG Mobile PDP (Ptopia Design Project) competition. The brief called for an original character skin that goes beyond standard cosmetics and meaningfully represents culture, narrative, and technical design within the PUBG universe.',
     goal: 'To design a premium, culturally driven character skin that fills a clear gap in the market: authentic African representation in a realistic tactical shooter, executed with enough craft and research to compete at Tencent level.',
     role: 'Sole designer across all four strategic lenses: creative strategist, cultural researcher, technical art direction, and social advocacy lead.',
@@ -2304,32 +2511,13 @@ const projects = [
     improve: 'The Afro-futurism visual language currently leans heavily on colour and technology rather than cultural pattern systems. A deeper exploration of geometric motifs drawn from specific African weaving and beadwork traditions would make the cultural grounding more specific and harder to dismiss as surface level.',
   },
   {
-    id: 'masemola',
-    title: 'P. Masemola Foundation: NGO Website',
-    category: 'Web Design & Development',
-    description: 'A fully responsive website designed, built, and deployed for a real South African NGO — live, maintained, and serving youth empowerment communities today.',
-    color: '#3B0764',
-    accent: '#7C3AED',
-    thumb: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=700&q=80',
-    heroImg: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80',
-    mockup1: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80',
-    mockup2: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80',
-    mockup3: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',
-    context: 'A school brief requiring students to identify a local NGO and use their design skills to boost the organisation\'s digital presence. Our group found the P. Masemola Foundation, a Pretoria-based NGO focused on youth empowerment in underserved rural and township communities through education support, leadership development, and entrepreneurship initiatives. The group handled branding while I took full ownership of the website.',
-    goal: 'To design and build a clear, accessible, and professional web presence that accurately communicates the foundation\'s mission and makes it easier for users, donors, and youth beneficiaries to engage with their work. The site needed to feel credible and trustworthy while remaining warm and approachable for the communities it serves.',
-    role: 'Solo web designer and developer. Responsible for the full pipeline: wireframing in Illustrator, UI design, frontend development in HTML, CSS, and JavaScript using Cursor and Windsurf, deployment on Netlify and GitHub Pages, domain configuration through xneelo, and ongoing maintenance of the live site to this day.',
-    concept: 'The design centres on clarity and impact. The hero leads with "Empowering Youth. Building Futures." — a bold, confident headline that tells you everything in two lines. The homepage is structured around three pillars: Education, Leadership, and Entrepreneurship, giving the foundation\'s work a clear and digestible framework. A "500+ Youth Empowered" stat anchors the hero and immediately establishes credibility.',
-    inspiration: 'South African non-profit digital design, with a focus on organisations that balance authority with warmth. The purple and lavender palette was chosen to feel energetic and forward-looking rather than the typical earthy tones most NGOs default to. The goal was a site that could attract both youth beneficiaries and corporate donors without alienating either.',
-    typog: 'Bold, weighted sans-serif for headlines with strong contrast between the black and purple accent text. Body text kept clean and readable at comfortable sizes. The typographic hierarchy is direct: a powerful headline, a concise subheading, a clear call to action.',
-    colors: [
-      { hex: '#7C3AED', label: 'Foundation Purple' },
-      { hex: '#F5F0FF', label: 'Lavender Background' },
-      { hex: '#F5C518', label: 'Logo Yellow' },
-      { hex: '#1A1A1A', label: 'Ink' },
-    ],
-    layout: 'Fully responsive across desktop and mobile. Pages covered: Home, About, Programs, Get Involved, Contact, and Gallery. Navigation includes a dark mode toggle. Built with vanilla HTML, CSS, and JavaScript. Deployed on Netlify with a custom domain registered through xneelo. The site is live at pmasemolafoundation.co.za.',
-    worked: 'The site is live and being actively used by a real organisation. The three-pillar structure makes the foundation\'s work immediately understandable, and the purple palette gives it a visual identity that stands out from typical NGO sites. The ongoing maintenance relationship means this is a genuine client project, not just a school submission.',
-    improve: 'A CMS integration would allow the foundation team to update programs, news, and gallery content independently without needing a developer. A dedicated donate or partner page with a stronger call to action would also improve the site\'s ability to convert visitors into active supporters.',
+    id: 'print-work',
+    title: 'Print Work',
+    category: 'Print & Production',
+    description: 'Independent projects across apparel, signage, exhibitions, and print collateral.',
+    color: '#24231F',
+    accent: '#9B6B45',
+    thumb: 'assets/print-work/team-south-africa-exhibition.webp',
   },
   {
     id: 'absa-community-shield',
@@ -2338,7 +2526,7 @@ const projects = [
     description: 'A trans-disciplinary financial-safety concept designed to help users identify and report suspicious accounts before completing a payment.',
     color: '#861A22',
     accent: '#E31B23',
-    thumb: '',
+    thumb: 'assets/absa-community-shield/shield-campaign-community-shield.webp',
     heroImg: '',
     mockup1: '',
     mockup2: '',
@@ -2359,6 +2547,171 @@ const projects = [
     worked: 'The strongest outcome is the combination of clear risk communication and low-friction reporting. The concept protects users through shared context rather than relying only on a single system-generated warning.',
     improve: 'Future development would test alert language, false-positive handling, and reporting privacy. A moderated and evidence-aware system would be essential to prevent misleading or harmful account accusations.',
   },
+];
+
+const printWorkProjects = [
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'Snesha United',
+    title: 'Custom Football Kit',
+    description: 'Black, red, and white kit artwork prepared across the garment panels.',
+    images: [
+      { src: 'assets/print-work/snesha-united-kit.webp', alt: 'Snesha United kit artwork with a black, red, and white brush-stroke design.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'Dream Team Masters',
+    title: 'Home Kit',
+    description: 'A custom home kit layout with orange and navy graphics.',
+    images: [
+      { src: 'assets/print-work/dream-team-masters-home-kit.webp', alt: 'Dream Team Masters home kit artwork arranged across the jersey panels.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'Dream Team Masters',
+    title: 'Away Kit',
+    description: 'A white away-kit variation prepared for print production.',
+    images: [
+      { src: 'assets/print-work/dream-team-masters-away-kit.webp', alt: 'Dream Team Masters away kit artwork arranged across the jersey panels.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'ARRC',
+    title: 'Bucket Hat',
+    description: 'Patterned artwork laid out across the hat crown and brim pieces.',
+    images: [
+      { src: 'assets/print-work/arrc-bucket-hat.webp', alt: 'ARRC bucket hat artwork arranged across the crown and brim panels.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'ARRC',
+    title: 'Staff Uniform',
+    description: 'Staff uniform artwork and colour variations prepared across the kit pieces.',
+    images: [
+      { src: 'assets/print-work/arrc-staff-kit-pattern.webp', alt: 'ARRC staff kit with a bold geometric pattern across the uniform.' },
+      { src: 'assets/print-work/arrc-staff-kit-variants.webp', alt: 'ARRC staff kit colour variations shown across garment pieces.' },
+      { src: 'assets/print-work/arrc-staff-kit-colourway.webp', alt: 'ARRC staff kit design with a green, yellow, and blue colourway.' },
+      { src: 'assets/print-work/arrc-staff-kit-final.webp', alt: 'ARRC staff kit final artwork arranged across uniform panels.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'Makokona FC',
+    title: 'Football Kit',
+    description: 'Player kit artwork developed for the club and prepared for print.',
+    images: [
+      { src: 'assets/print-work/makokona-fc-kit.webp', alt: 'Makokona FC football kit artwork with blue and white graphics.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'Youth Event',
+    title: 'Blazer',
+    description: 'A blue-and-white blazer design with personalised front and back details.',
+    images: [
+      { src: 'assets/print-work/youth-event-blazer.webp', alt: 'Blue and white blazer design for a youth event.' }
+    ]
+  },
+  {
+    category: 'apparel',
+    discipline: 'Apparel',
+    client: 'Rhaya Shuttle Service',
+    title: 'Branded Uniform',
+    description: 'Shuttle service uniform artwork prepared in a production layout.',
+    images: [
+      { src: 'assets/print-work/rhaya-shuttle-service-kit.webp', alt: 'Rhaya Shuttle Service branded uniform artwork with patterned panels.' }
+    ]
+  },
+  {
+    category: 'signage',
+    discipline: 'Signage',
+    client: 'Lynn Printing',
+    title: 'Storefront & Service Graphics',
+    description: 'Window signage and service panels designed for the Lynn Printing storefront.',
+    images: [
+      { src: 'assets/print-work/lynn-printing-window-signage.webp', alt: 'Lynn Printing storefront window signage and branded panels.' },
+      { src: 'assets/print-work/lynn-printing-service-collateral.webp', alt: 'Lynn Printing promotional graphics showing branded products and services.' },
+      { src: 'assets/print-work/lynn-printing-top-panels.webp', alt: 'Lynn Printing top window panels highlighting sublimation, embroidery, DTF printing, and branding.' }
+    ]
+  },
+  {
+    category: 'brazil-aids',
+    discipline: 'Exhibition',
+    client: 'Team South Africa · Brazil',
+    title: 'AIDS 2026 Exhibition Booth',
+    description: 'From the booth modelled in Blender to printed graphics installed at the AIDS 2026 conference in Brazil.',
+    images: [
+      {
+        src: 'assets/print-work/aids-exhibition-concept.webp',
+        alt: 'Early 3D booth visualisation for the Team South Africa AIDS exhibition in Brazil.',
+        caption: 'Stage 01 · Booth modelled in Blender',
+        stage: '01 / Blender booth model'
+      },
+      {
+        src: 'assets/print-work/aids-exhibition-booth-design.webp',
+        alt: 'Rendered exhibition booth showing the Team South Africa graphics applied to the modeled space.',
+        caption: 'Stage 02 · Exhibition booth visualisation',
+        stage: '02 / Booth & graphics visualisation'
+      },
+      {
+        src: 'assets/print-work/team-south-africa-exhibition.webp',
+        alt: 'Printed Team South Africa exhibition graphics installed on the booth in Brazil with attendees present.',
+        caption: 'Stage 03 · Printed graphics installed in Brazil',
+        stage: '03 / Printed & installed in Brazil'
+      }
+    ]
+  },
+  {
+    category: 'branding',
+    discipline: 'Branding',
+    client: 'Afrizulu Institute of Technology',
+    title: 'Institutional Logo',
+    description: 'A formal identity combining education, technology, science, and innovation.',
+    images: [
+      { src: 'assets/print-work/afrizulu-institute-logo.webp', alt: 'Afrizulu Institute of Technology logo presented on a digital display.' }
+    ]
+  },
+  {
+    category: 'branding',
+    discipline: 'Print Collateral',
+    client: 'Bliss Wellness',
+    title: 'Business Cards',
+    description: 'VIP nail club cards vectorised and prepared for accurate two-sided printing.',
+    images: [
+      { src: 'assets/print-work/bliss-wellness-business-cards.webp', alt: 'Bliss Wellness VIP nail club business card artwork arranged for front-and-back printing.' }
+    ]
+  },
+  {
+    category: 'branding',
+    discipline: 'Print Collateral',
+    client: 'ARRC',
+    title: 'Branded Tablecloth',
+    description: 'Tablecloth artwork sized for a six-foot banquet table.',
+    images: [
+      { src: 'assets/print-work/arrc-tablecloth.webp', alt: 'ARRC branded tablecloth artwork prepared for a six-foot banquet table.' }
+    ]
+  },
+  {
+    category: 'promotional',
+    discipline: 'Promotional Display',
+    client: '1WIN Games',
+    title: 'Branded Gazebo',
+    description: 'Gazebo graphics and print-ready panels for a promotional setup.',
+    images: [
+      { src: 'assets/print-work/1win-games-gazebo.webp', alt: '1WIN Games promotional gazebo with branded canopy and printed side panels.' }
+    ]
+  }
 ];
 
 const explorations = {
@@ -2391,6 +2744,7 @@ const explorations = {
     {
       id: 'interaction',
       title: 'In-Game Skin Interaction',
+      hidden: true,
       preview: '',
       intro: 'Open the three-screen interaction designed to preview, select, purchase, and confirm ATHENA.',
       context: 'The brief required the existing PUBG character design to become a clear in-game experience. The interaction was limited to three core screens: character selection or skin purchase, confirmation, and the final result.',
@@ -2507,7 +2861,7 @@ function routeFromHash() {
   const [page, projectId, explorationId] = window.location.hash.slice(1).split('/');
   if (page === 'exploration' &&
       projects.some(project => project.id === projectId) &&
-      explorations[projectId]?.some(item => item.id === explorationId)) {
+      explorations[projectId]?.some(item => item.id === explorationId && !item.hidden)) {
     return { page, projectId, explorationId };
   }
   if (page === 'project' && projects.some(project => project.id === projectId)) {
@@ -2658,10 +3012,126 @@ function phoneStoryboardMarkup(prototypeUrl) {
 </section>`;
 }
 
+function renderPrintWork(p) {
+  const filters = [
+    { id: 'all', label: 'All projects' },
+    { id: 'apparel', label: 'Apparel' },
+    { id: 'signage', label: 'Signage' },
+    { id: 'brazil-aids', label: 'Brazil AIDS Exhibition' },
+    { id: 'branding', label: 'Branding & print' },
+    { id: 'promotional', label: 'Promotional' }
+  ];
+  const idx = projects.indexOf(p);
+  const prev = projects[idx - 1];
+  const next = projects[idx + 1];
+
+  document.getElementById('project-content').innerHTML = `
+    <main class="print-collection-page">
+      <header class="print-collection-header">
+        <p class="print-collection-eyebrow">Selected work / Print & production</p>
+        <h1 class="print-collection-title">Print <em>work</em></h1>
+        <p class="print-collection-intro">Independent projects made for different clients and briefs. Browse by apparel, signage, exhibitions, branding, or promotional work.</p>
+      </header>
+
+      <div class="print-work-toolbar">
+        <div class="print-work-filters" role="group" aria-label="Filter print projects by category">
+          ${filters.map((filter, index) => `
+            <button type="button" class="print-work-filter" data-print-filter="${filter.id}" aria-pressed="${index === 0}">
+              ${filter.label}
+            </button>
+          `).join('')}
+        </div>
+        <p class="print-work-count" aria-live="polite">${printWorkProjects.length} projects</p>
+      </div>
+
+      <div class="print-project-grid" id="print-project-grid">
+        ${printWorkProjects.map(work => `
+          <article class="print-project-card" data-category="${work.category}" data-image-count="${work.images.length}">
+            <div class="print-project-media">
+              ${work.images.map(image => `
+                <div class="print-work-image-wrap">
+                  <button type="button" class="print-work-image" data-src="${image.src}" data-caption="${image.caption || work.client + ' — ' + work.title}" aria-label="View ${image.alt} larger">
+                    <img src="${image.src}" alt="${image.alt}" loading="lazy" />
+                    <span class="print-work-image-action" aria-hidden="true">View image ↗</span>
+                  </button>
+                  ${image.stage ? `<span class="print-work-image-stage">${image.stage}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="print-project-info">
+              <p class="print-project-kicker">${work.discipline} / ${work.client}</p>
+              <h2 class="print-project-title">${work.title}</h2>
+              <p class="print-project-description">${work.description}</p>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </main>
+
+    <div class="proj-nav print-work-project-nav">
+      ${prev ? `
+      <div class="proj-nav-item" onclick="navigate('project','${prev.id}')">
+        <span class="proj-nav-arrow">←</span>
+        <div>
+          <p class="proj-nav-dir">Previous</p>
+          <p class="proj-nav-name">${prev.title}</p>
+        </div>
+      </div>` : '<div></div>'}
+
+      <span class="proj-nav-back" onclick="navigate('home')">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1"/><line x1="4" y1="7" x2="10" y2="7" stroke="currentColor" stroke-width="1"/><line x1="7" y1="4" x2="7" y2="10" stroke="currentColor" stroke-width="1"/></svg>
+        All Projects
+      </span>
+
+      ${next ? `
+      <div class="proj-nav-item" onclick="navigate('project','${next.id}')" style="text-align:right;flex-direction:row-reverse;">
+        <span class="proj-nav-arrow">→</span>
+        <div>
+          <p class="proj-nav-dir">Next</p>
+          <p class="proj-nav-name">${next.title}</p>
+        </div>
+      </div>` : '<div></div>'}
+    </div>
+
+    <footer>
+      <span class="footer-copy">© 2026 Suprise Thobejane</span>
+      <span class="footer-back-top" onclick="navigate('home')">← All Projects</span>
+    </footer>
+  `;
+
+  const grid = document.getElementById('print-project-grid');
+  const cards = [...grid.querySelectorAll('.print-project-card')];
+  const count = document.querySelector('#project-content .print-work-count');
+
+  document.querySelectorAll('#project-content .print-work-filter').forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.printFilter;
+      document.querySelectorAll('#project-content .print-work-filter').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      let visibleCount = 0;
+      cards.forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        if (!card.hidden) visibleCount++;
+      });
+      count.textContent = `${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}`;
+    });
+  });
+
+  grid.querySelectorAll('.print-work-image').forEach(button => {
+    button.addEventListener('click', () => openLightbox(button.dataset.src, button.dataset.caption));
+  });
+}
+
 function renderProject(id) {
   const p = projects.find(proj => proj.id === id);
   if (!p) return;
+  if (p.id === 'print-work') {
+    renderPrintWork(p);
+    return;
+  }
 
+  const visibleExplorations = (explorations[p.id] || []).filter(chapter => !chapter.hidden);
   document.querySelectorAll('#exploration-content .ph-wrap').forEach(wrap => wrap.remove());
   const interfaceChapter = p.id === 'absa-community-shield'
     ? explorations[p.id].find(chapter => chapter.id === 'interaction')
@@ -2736,8 +3206,10 @@ function renderProject(id) {
             <div class="proj-text"><p>${p.layout}</p></div>
           </div>
         </div>
+        ${p.colors.length ? `
         <p style="font-family:var(--font-mono);font-size:10px;font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:14px;">Colour Palette</p>
         <div class="color-swatches">${swatches}</div>
+        ` : ''}
       </section>
 
       <!-- Outcome -->
@@ -2940,14 +3412,14 @@ function renderProject(id) {
         ` : ''}
       </section>
 
-      ${explorations[p.id] ? `
+      ${visibleExplorations.length ? `
       <!-- Connected exploration -->
       <section class="proj-section reveal">
         <p class="proj-section-label">05 — Further Stages</p>
         <h2 class="proj-heading">Explore the <em>brief further</em></h2>
         <p class="proj-text chapter-intro">More stages that grew out of the original ${p.category.toLowerCase()} brief. Open one to see the problem, the decisions behind it, and the supporting work.</p>
         <div class="chapter-list">
-          ${explorations[p.id].map((chapter, index) => `
+          ${visibleExplorations.map((chapter, index) => `
           <article class="chapter-link${chapter.preview ? ' has-thumb' : ''}" role="link" tabindex="0" onclick="navigate('exploration','${p.id}','${chapter.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('exploration','${p.id}','${chapter.id}')}">
             <span class="chapter-number">${String(index + 1).padStart(2,'0')}</span>
             <div>
@@ -2964,7 +3436,7 @@ function renderProject(id) {
 
       <!-- Reflection -->
       <section class="proj-section reveal">
-        <p class="proj-section-label">${explorations[p.id] ? '06' : '05'} — Reflection</p>
+        <p class="proj-section-label">${visibleExplorations.length ? '06' : '05'} — Reflection</p>
         <div class="reflection-grid">
           <div class="reflection-card">
             <p class="reflection-card-label">What worked well</p>
@@ -3015,7 +3487,7 @@ function renderProject(id) {
 
 function renderExploration(projectId, explorationId) {
   const parent = projects.find(project => project.id === projectId);
-  const list = explorations[projectId] || [];
+  const list = (explorations[projectId] || []).filter(item => !item.hidden);
   const chapterIndex = list.findIndex(item => item.id === explorationId);
   const chapter = list[chapterIndex];
   if (!parent || !chapter) return;
@@ -3027,11 +3499,12 @@ function renderExploration(projectId, explorationId) {
   const safeTitle = chapter.title.replace(/'/g, "\\'");
   const total = chapter.images.length;
 
+  const imageAlt = i => chapter.imageAlts?.[i] || `${chapter.title} ${i + 1}`;
   const tile = (src, i, wide) => src ? `
     ${/\.html(?:$|\?)/i.test(src) ? `
     <iframe class="exploration-embed" src="${src}" title="${chapter.title}" loading="lazy" allow="fullscreen; xr-spatial-tracking"></iframe>` : `
     <div class="proj-img-wrap" style="aspect-ratio:auto;" onclick="openLightbox('${src}', '${safeTitle} ${i + 1} / ${total}')">
-      <img src="${src}" alt="${chapter.title} ${i + 1}" loading="lazy" style="width:100%;height:auto;object-fit:contain;" />
+      <img src="${src}" alt="${imageAlt(i)}" loading="lazy" style="width:100%;height:auto;object-fit:contain;" />
       <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
     </div>`}` : `
     <div class="exploration-placeholder${wide ? ' wide' : ''}" role="img" aria-label="${chapter.title} image placeholder ${i + 1}">
