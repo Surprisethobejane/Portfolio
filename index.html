@@ -1495,6 +1495,256 @@ footer {
   }
   .chapter-thumb { display: none; }
 }
+
+.ph-wrap{
+  color:inherit;                               /* text colour follows the rest of the page */
+  --ph-accent:var(--accent);
+  --ph-gap:28px;                               /* space between phones, also used by the steps */
+}
+
+/* The row of phones */
+.ph-stage{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:var(--ph-gap);
+  align-items:start;
+  padding:10px 0 50px;                         /* extra room at the bottom for the staggered phones */
+}
+.ph-phone{
+  margin:0;
+  cursor:pointer;
+  --dy:0px;
+  /* closed state: piled up in the middle, slightly fanned */
+  transform:translateX(calc((1.5 - var(--i)) * (100% + var(--ph-gap)))) translateY(0) rotate(calc((var(--i) - 1.5) * 5deg)) scale(.92);
+  opacity:0;
+  transition:transform .9s cubic-bezier(.22,.8,.2,1), opacity .5s;
+  transition-delay:calc(var(--i) * 90ms);
+}
+.ph-phone:nth-child(even){ --dy:34px; }        /* every second phone sits a little lower */
+.ph-open .ph-phone{
+  transform:translateX(0) translateY(var(--dy)) rotate(0) scale(1);
+  opacity:1;
+}
+.ph-phone img{
+  display:block;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+  transition:opacity .4s, filter .4s;
+}
+
+/* Spotlight: dim the others, glow behind the chosen one */
+.ph-stage.ph-has .ph-phone img{ opacity:.35; filter:grayscale(.5); }
+.ph-stage.ph-has .ph-phone.ph-on img{
+  opacity:1;
+  filter:drop-shadow(0 0 38px color-mix(in srgb, var(--ph-accent) 55%, transparent));
+}
+
+/* The steps under the phones, lined up with the columns above */
+.ph-steps{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:var(--ph-gap);
+  margin-top:10px;
+}
+.ph-step{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:13px 0 0;
+  border:0;
+  border-top:1px solid var(--border);
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .3s;
+}
+.ph-step:hover{ border-top-color:var(--accent); }
+.ph-step.ph-on{ border-top-color:var(--ph-accent); }
+.ph-step:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
+.ph-n{
+  color:var(--ink-dim);
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:300;
+  letter-spacing:.14em;
+  font-variant-numeric:tabular-nums;
+}
+.ph-step.ph-on .ph-n{ color:var(--ph-accent); }
+.ph-step strong{
+  color:var(--ink);
+  font-family:var(--font-display);
+  font-size:clamp(22px,1.8vw,26px);
+  font-weight:300;
+  letter-spacing:-.02em;
+  line-height:1.05;
+  transition:color .2s;
+}
+.ph-step:hover strong,
+.ph-step.ph-on strong{ color:var(--accent); }
+.ph-note{
+  color:var(--ink-dim);
+  font-size:13px;
+  font-weight:300;
+  line-height:1.75;
+}
+
+/* A small arrow joining each step to the next, like a flow chart */
+.ph-step:not(:last-child)::after{
+  content:"\2192";
+  position:absolute;
+  top:-15px;
+  right:calc(var(--ph-gap) / -2 - 9px);
+  width:18px;
+  color:var(--ink-dim);
+  text-align:center;
+  font-family:var(--font-mono);
+  font-size:14px;
+  line-height:1;
+  background:var(--ph-arrow-bg, transparent);
+  opacity:.55;
+}
+
+/* Prototype link: big and obvious */
+.ph-proto{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:34px;
+  padding:13px 18px;
+  border:1px solid var(--ink);
+  border-radius:0;
+  background:var(--ink);
+  color:var(--bg);
+  text-decoration:none;
+  font-family:var(--font-mono);
+  font-size:10px;
+  font-weight:300;
+  letter-spacing:.1em;
+  line-height:1.4;
+  text-transform:uppercase;
+  transition:transform .2s var(--ease),background-color .2s,border-color .2s,color .2s;
+}
+.ph-proto:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent);
+  background:var(--accent);
+  color:var(--white);
+}
+.ph-proto:focus-visible{ outline:2px solid var(--accent); outline-offset:4px; }
+
+/* Phones and small screens: a swipeable strip, steps stacked, no fan-out */
+@media (max-width:700px){
+  .ph-stage{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:20px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ph-phone{
+    flex:0 0 62vw;
+    scroll-snap-align:center;
+    transform:none;
+    opacity:1;
+    transition:none;
+  }
+  .ph-open .ph-phone, .ph-phone:nth-child(even){ --dy:0px; transform:none; }
+  .ph-steps{ grid-template-columns:1fr; gap:22px; margin-top:16px; }
+  .ph-step:not(:last-child)::after{ display:none; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ph-phone{ transition:none; }
+}
+
+body.ph-no-custom-cursor,
+body.ph-no-custom-cursor * { cursor: auto !important; }
+body.ph-no-custom-cursor .ph-phone,
+body.ph-no-custom-cursor .ph-step,
+body.ph-no-custom-cursor .ph-proto { cursor: pointer !important; }
+body.ph-no-custom-cursor .cursor { display: none; }
+.ph-overview-section {
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid var(--border);
+}
+.ph-wrap,
+.ph-overview-section { scroll-margin-top: 96px; }
+.ph-overview-section .proj-heading { margin-bottom: 16px; }
+.ph-overview-section .proj-text { margin-bottom: 32px; }
+
+.fl-wrap{ color:inherit; }
+.fl-tools{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  margin-bottom:12px;
+  padding:4px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--card-bg);
+}
+.fl-tools button{
+  display:grid;
+  min-width:36px;
+  height:34px;
+  padding:0;
+  place-items:center;
+  border:1px solid transparent;
+  border-radius:4px;
+  background:transparent;
+  color:var(--ink-dim);
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:400;
+  line-height:1;
+  cursor:pointer;
+  transition:transform .2s,background-color .2s,border-color .2s,color .2s;
+}
+.fl-tools .fl-fit{
+  min-width:48px;
+  padding:0 10px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.fl-tools button:hover{
+  transform:translateY(-1px);
+  border-color:var(--accent);
+  background:var(--accent);
+  color:var(--white);
+}
+.fl-tools button:active{ transform:translateY(0); }
+.fl-tools button:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+.fl-view{
+  position:relative;
+  height:80vh;
+  min-height:420px;
+  overflow:hidden;
+  background:#141414;                          /* the diagram is drawn for a dark background */
+  border-radius:14px;
+  cursor:grab;
+  touch-action:none;
+  outline:none;
+}
+.fl-view.fl-drag{ cursor:grabbing; }
+.fl-canvas{ position:absolute; top:0; left:0; transform-origin:0 0; will-change:transform; }
+.fl-canvas svg{ display:block; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+body.fl-no-custom-cursor,
+body.fl-no-custom-cursor * { cursor: auto !important; }
+body.fl-no-custom-cursor .fl-tools button { cursor: pointer !important; }
+body.fl-no-custom-cursor .fl-view { cursor: grab !important; }
+body.fl-no-custom-cursor .fl-view.fl-drag { cursor: grabbing !important; }
+body.fl-no-custom-cursor .cursor { display: none; }
 </style>
 </head>
 <body>
@@ -1637,6 +1887,326 @@ footer {
 <div id="exploration" class="page">
   <div id="exploration-content"></div>
 </div>
+
+<script type="text/plain" id="phone-storyboard-code">
+(function(){
+  var wrap = document.querySelector('.ph-wrap');
+  if (!wrap) return;
+  var stage = wrap.querySelector('.ph-stage');
+  var phones = Array.prototype.slice.call(wrap.querySelectorAll('.ph-phone'));
+  var steps = Array.prototype.slice.call(wrap.querySelectorAll('.ph-step'));
+  var active = -1;
+
+  function show(){
+    wrap.classList.add('ph-open');
+  }
+
+  // Fan the phones out once, when the section is mostly in view
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      if (entries[0].isIntersecting) { show(); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(stage);
+  } else {
+    show();
+  }
+
+  // Spotlight one phone and its step. Clicking the same one again resets.
+  function pick(i){
+    active = (active === i) ? -1 : i;
+    stage.classList.toggle('ph-has', active >= 0);
+    phones.forEach(function(p, k){ p.classList.toggle('ph-on', k === active); });
+    steps.forEach(function(s, k){
+      s.classList.toggle('ph-on', k === active);
+      s.setAttribute('aria-pressed', k === active ? 'true' : 'false');
+    });
+    // on a phone, slide the chosen screen into the middle of the strip
+    if (active >= 0 && window.matchMedia('(max-width:700px)').matches && phones[active].scrollIntoView) {
+      phones[active].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+
+  phones.forEach(function(p, i){ p.addEventListener('click', function(){ pick(i); }); });
+  steps.forEach(function(s, i){ s.addEventListener('click', function(){ pick(i); }); });
+})();
+</script>
+
+<script type="text/plain" id="flow-diagram-code">
+(function(){
+  var wrap = document.querySelector('.fl-wrap');
+  if (!wrap) return;
+  var view = wrap.querySelector('.fl-view');
+  var canvas = wrap.querySelector('.fl-canvas');
+
+  /* ====================== DATA: edit here ====================== */
+  var W = 2060, H = 1790;                       // size of the drawing
+
+  var COLOR = { blue:'#3b9eff', teal:'#7ee0b5', orange:'#f0803c', red:'#e5484d', purple:'#8b5cf6', yellow:'#f5b83d' };
+  // kind: [fill, outline colour]
+  var KIND = {
+    user:['#1e2f45','blue'], sys:['#2a4637','teal'], warn:['#573322','orange'],
+    stop:['#4a2326','red'],  done:['#2e2547','purple'], gate:['#5b4515','yellow']
+  };
+
+  // groups: [x, y, w, h, title, colour, style, fill]   style: 'flow' (big, solid) or 'sub' (dashed)
+  var CLUSTERS = [
+    [22,22,681,1250,'FLOW 1: PRE-TRANSFER PROTECTION','blue','flow','#1b2a38'],
+    [1081,22,960,1250,'FLOW 2: POST-TRANSACTION REPORTING','teal','flow','#242c28'],
+    [700,1404,708,362,'Report Evaluation','yellow','flow','#33291a'],
+    [1476,1404,400,362,'Future User Protection','purple','flow','#241f35'],
+    [52,92,632,272,'Initiation','','sub'],
+    [52,411,632,296,'Risk Check','','sub'],
+    [52,756,250,390,'Low Risk / Clean Account','teal','sub'],
+    [342,756,342,390,'Flagged / High Risk','orange','sub'],
+    [1300,92,720,272,'Post-Transaction Reporting','','sub'],
+    [1300,542,720,330,'Structured Report and Evidence Upload','','sub']
+  ];
+
+  // boxes: [id, kind, x, y, w, h, text, diamond?]
+  var NODES = [
+    ['A1','user',92,152,190,70,'User opens Absa app'],
+    ['A2','user',472,152,190,70,'Select Transfer'],
+    ['A3','user',92,272,190,70,'Enter recipient account details'],
+    ['A4','user',472,272,190,70,'Enter payment amount'],
+    ['B1','sys',142,482,360,70,'Community Shield checks recipient against verified community reports'],
+    ['B2','gate',187,597,270,90,'Verified reports found?',1],
+    ['C1','sys',78,831,200,60,'No relevant reports found'],
+    ['C2','sys',78,935,200,62,'Continue normal transfer journey'],
+    ['C3','sys',78,1040,200,62,'Standard biometric authentication'],
+    ['D1','warn',367,831,200,60,'Warning badge shown beside recipient'],
+    ['D2','warn',367,935,200,76,'Reported for Marketplace Fraud: 3 verified reports'],
+    ['D3','gate',387,1041,160,90,'User decision',1],
+    ['D4','stop',347,1205,220,66,'Transfer cancelled; user returns to safety'],
+    ['E1','warn',712,741,270,80,'Risk-warning sheet: funds sent to flagged accounts may not be recoverable'],
+    ['E2','warn',712,866,270,80,'Risk acknowledgement required; Authorise remains locked'],
+    ['E3','sys',712,990,270,80,'Additional biometric verification'],
+    ['E4','done',712,1115,270,80,'Successful high-risk transfer'],
+    ['F1','user',1329,152,220,70,'Open Transaction History'],
+    ['F2','user',1780,152,220,66,'Select completed transaction'],
+    ['F3','user',1329,267,220,66,'Report Account'],
+    ['F4','gate',1790,257,200,86,'Completed transaction linking users exists?',1],
+    ['R','stop',1329,422,220,70,'Reporting unavailable without a completed transaction'],
+    ['G1','user',1329,606,220,102,'Select predefined reason: item not delivered, fake payment proof, service not provided, refused payment, or other supported category'],
+    ['G2','user',1780,606,220,100,'Upload supporting evidence or documents'],
+    ['G3','sys',1329,770,220,66,'System attaches evidence to report'],
+    ['G4','user',1780,770,220,66,'Review report and attached evidence'],
+    ['H1','user',1439,931,260,70,'Submit Report'],
+    ['H2','sys',1439,1045,260,70,'Report received and anonymised'],
+    ['I1','sys',750,1484,255,100,'Community Shield reviews report with verified transaction information and other reports'],
+    ['I2','gate',1175,1479,205,90,'Account meets flagging criteria?',1],
+    ['I3','done',750,1654,255,66,'Report retained for review; no automatic block or guaranteed flag'],
+    ['I4','stop',1167,1654,220,66,'Warning badge may be attached to account'],
+    ['J1','done',1526,1504,300,80,'Future users see warning before sending money'],
+    ['J2','done',1526,1644,300,70,'Community reports protect future payments']
+  ];
+
+  // arrows: c colour, p points [x,y,x,y,...], t label, x/y label position,
+  //         a text anchor, r rotation, dash true for dashed
+  var EDGES = [
+    {c:'blue',p:[282,187,472,187],t:'User taps \u201CTransfer\u201D',x:377,y:177},
+    {c:'blue',p:[472,205,377,205,377,287,282,287],t:'User enters account details',x:377,y:243},
+    {c:'blue',p:[282,317,472,317],t:'User enters amount',x:377,y:309},
+    {c:'blue',p:[567,342,567,446,322,446,322,482],t:'User taps \u201CContinue\u201D',x:445,y:439},
+    {c:'blue',p:[322,552,322,597],t:'System evaluates reports',x:332,y:579,a:'start'},
+    {c:'teal',p:[314,683,314,722,262,722,262,831],t:'NO: clean account',x:304,y:716,a:'end'},
+    {c:'orange',p:[330,683,330,730,467,730,467,831],t:'YES: flagged account',x:405,y:722},
+    {c:'teal',p:[177,891,177,935],t:'System allows transfer',x:177,y:917},
+    {c:'teal',p:[177,997,177,1040],t:'User continues',x:177,y:1022},
+    {c:'teal',p:[178,1102,178,1176,690,1176,690,1155,712,1155],t:'User completes fingerprint or Face ID verification; money is sent',x:190,y:1196,a:'start'},
+    {c:'orange',p:[467,891,467,935],t:'System displays risk details',x:467,y:917},
+    {c:'orange',p:[467,1011,467,1041],t:'System presents choices',x:477,y:1030,a:'start'},
+    {c:'red',p:[467,1131,467,1205],t:'User taps \u201CCancel Transfer\u201D',x:478,y:1161,a:'start'},
+    {c:'orange',p:[547,1086,625,1086,625,780,712,780],t:'User taps \u201CProceed Anyway\u201D',x:613,y:935,r:-90},
+    {c:'orange',p:[847,821,847,866],t:'System displays warning',x:847,y:848},
+    {c:'orange',p:[847,946,847,990],t:'User checks risk acknowledgement; taps \u201CAuthorise\u201D',x:847,y:972},
+    {c:'orange',p:[847,1070,847,1115],t:'User completes biometric verification',x:847,y:1096},
+    {c:'purple',dash:1,p:[982,1155,1060,1155,1060,187,1329,187],t:'After a real completed transaction, user opens Transaction History',x:1048,y:700,r:-90},
+    {c:'purple',dash:1,p:[1526,1537,1441,1537,1441,1338,1000,1338,1000,517,503,517],t:'Future payment enters Community Shield check',x:752,y:510},
+    {c:'blue',p:[1549,187,1780,187],t:'User selects transaction',x:1665,y:177},
+    {c:'blue',p:[1780,205,1665,205,1665,280,1549,280],t:'User taps \u201CReport Account\u201D',x:1665,y:243},
+    {c:'blue',p:[1549,300,1790,300],t:'System verifies transaction link',x:1670,y:317},
+    {c:'blue',p:[1890,343,1890,380,1665,380,1665,632,1549,632],t:'YES: system opens report form',x:1653,y:520,r:-90},
+    {c:'red',p:[1990,300,2008,300,2008,457,1549,457],t:'NO',x:1800,y:450},
+    {c:'blue',p:[1549,657,1780,657],t:'User taps \u201CUpload Evidence\u201D',x:1665,y:649},
+    {c:'blue',p:[1780,690,1665,690,1665,782,1549,782],t:'User selects supporting document',x:1665,y:735},
+    {c:'blue',p:[1549,806,1780,806],t:'System attaches evidence',x:1665,y:798},
+    {c:'blue',p:[1780,826,1728,826,1728,965,1699,965],t:'User taps \u201CSubmit Report\u201D',x:1738,y:905,a:'start'},
+    {c:'blue',p:[1569,1001,1569,1045],t:'System confirms receipt; identity remains anonymous',x:1569,y:1023},
+    {c:'teal',p:[1439,1080,1040,1080,1040,1500,1005,1500],t:'System anonymises and associates report with account',x:1028,y:1290,r:-90},
+    {c:'teal',p:[1005,1524,1175,1524],t:'System applies criteria',x:1090,y:1514},
+    {c:'yellow',p:[1215,1542,1087,1542,1087,1687,1005,1687],t:'NO: retain for ongoing review',x:1078,y:1626,a:'end'},
+    {c:'red',p:[1277,1569,1277,1654],t:'YES: attach warning badge',x:1269,y:1612,a:'end'},
+    {c:'purple',p:[1387,1687,1441,1687,1441,1555,1526,1555],t:'System publishes warning signal',x:1448,y:1634,a:'start'},
+    {c:'purple',p:[1676,1584,1676,1644],t:'Closed-loop protection',x:1686,y:1618,a:'start'}
+  ];
+  /* ============================================================== */
+
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent){
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  // greedy word wrap by character count
+  function wrapText(t, maxc){
+    var words = t.split(' '), lines = [], cur = '';
+    words.forEach(function(w){
+      var next = cur ? cur + ' ' + w : w;
+      if (next.length > maxc && cur) { lines.push(cur); cur = w; } else cur = next;
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  // polyline with softly rounded corners
+  function rounded(p, r){
+    var d = 'M' + p[0] + ' ' + p[1];
+    for (var i = 2; i < p.length - 2; i += 2) {
+      var x0 = p[i-2], y0 = p[i-1], x = p[i], y = p[i+1], x1 = p[i+2], y1 = p[i+3];
+      var l1 = Math.hypot(x - x0, y - y0), l2 = Math.hypot(x1 - x, y1 - y);
+      var k = Math.min(r, l1 / 2, l2 / 2);
+      d += ' L' + (x - (x - x0) / l1 * k) + ' ' + (y - (y - y0) / l1 * k) +
+           ' Q' + x + ' ' + y + ' ' + (x + (x1 - x) / l2 * k) + ' ' + (y + (y1 - y) / l2 * k);
+    }
+    return d + ' L' + p[p.length - 2] + ' ' + p[p.length - 1];
+  }
+
+  function draw(){
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img',
+      'aria-label': 'User flow: pre-transfer protection and post-transaction reporting' });
+
+    // arrowheads, one per colour
+    var defs = el('defs', {}, svg);
+    Object.keys(COLOR).forEach(function(n){
+      var m = el('marker', { id: 'fl-a-' + n, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, orient: 'auto' }, defs);
+      el('path', { d: 'M0 0 L10 5 L0 10 z', fill: COLOR[n] }, m);
+    });
+
+    // groups
+    CLUSTERS.forEach(function(c){
+      var col = c[5] ? COLOR[c[5]] : '#8a96a6';
+      if (c[6] === 'flow') {
+        el('rect', { x: c[0], y: c[1], width: c[2], height: c[3], rx: 8, fill: c[7], stroke: col, 'stroke-width': 4 }, svg);
+        var tw = c[4].length * 9.4 + 20;
+        el('rect', { x: c[0] + 8, y: c[1] + 8, width: tw, height: 26, rx: 3, fill: col }, svg);
+        var t = el('text', { x: c[0] + 18, y: c[1] + 26, fill: '#0b1220', 'font-size': 15 }, svg);
+        t.textContent = c[4];
+      } else {
+        el('rect', { x: c[0], y: c[1], width: c[2], height: c[3], rx: 6, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-dasharray': '9 6' }, svg);
+        var sw = c[4].length * 7.4 + 18;
+        el('rect', { x: c[0] + 8, y: c[1] - 12, width: sw, height: 24, rx: 3, fill: '#141414', stroke: col, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+        var st = el('text', { x: c[0] + 17, y: c[1] + 5, fill: '#fff', 'font-size': 15 }, svg);
+        st.textContent = c[4];
+      }
+    });
+
+    // arrows
+    EDGES.forEach(function(e){
+      el('path', { d: rounded(e.p, 12), fill: 'none', stroke: COLOR[e.c], 'stroke-width': 2.2,
+        'stroke-dasharray': e.dash ? '9 7' : 'none', 'marker-end': 'url(#fl-a-' + e.c + ')' }, svg);
+    });
+
+    // boxes
+    NODES.forEach(function(n){
+      var k = KIND[n[1]], x = n[2], y = n[3], w = n[4], h = n[5], cx = x + w / 2, cy = y + h / 2;
+      if (n[7]) {
+        el('polygon', { points: [cx, y, x + w, cy, cx, y + h, x, cy].join(' '), fill: k[0], stroke: COLOR[k[1]], 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
+      } else {
+        el('rect', { x: x, y: y, width: w, height: h, rx: 10, fill: k[0], stroke: COLOR[k[1]], 'stroke-width': 2.5 }, svg);
+      }
+      var usable = n[7] ? w * 0.62 : w - 26;
+      var lines = wrapText(n[6], Math.floor(usable / 7.4));
+      var t = el('text', { 'text-anchor': 'middle', fill: '#fff', 'font-size': 14 }, svg);
+      lines.forEach(function(line, i){
+        var s = el('tspan', { x: cx, y: cy - (lines.length - 1) * 9 + i * 18 + 5 }, t);
+        s.textContent = line;
+      });
+    });
+
+    // arrow labels (drawn last so they sit on top, with a dark halo)
+    EDGES.forEach(function(e){
+      if (!e.t) return;
+      var a = { x: e.x, y: e.y, fill: COLOR[e.c], 'font-size': 12.5, 'text-anchor': e.a || 'middle',
+        stroke: '#141414', 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke' };
+      if (e.r) a.transform = 'rotate(' + e.r + ' ' + e.x + ' ' + e.y + ')';
+      var t = el('text', a, svg);
+      t.textContent = e.t;
+    });
+
+    canvas.appendChild(svg);
+  }
+
+  /* ---------- pan and zoom ---------- */
+  var tx = 0, ty = 0, scale = 1;
+  function apply(){ canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+
+  function fitWidth(){                           // starts readable: fills the width, top aligned
+    scale = Math.min(1, (view.clientWidth - 20) / W);
+    tx = (view.clientWidth - W * scale) / 2;
+    ty = 10;
+    apply();
+  }
+  function fitAll(){
+    scale = Math.min((view.clientWidth - 20) / W, (view.clientHeight - 20) / H);
+    tx = (view.clientWidth - W * scale) / 2;
+    ty = (view.clientHeight - H * scale) / 2;
+    apply();
+  }
+  function zoomAt(f, cx, cy){
+    var ns = Math.max(0.15, Math.min(3, scale * f));
+    tx = cx - (cx - tx) * (ns / scale);
+    ty = cy - (cy - ty) * (ns / scale);
+    scale = ns;
+    apply();
+  }
+
+  draw();
+  fitWidth();
+
+  wrap.querySelector('.fl-zin').addEventListener('click', function(){ zoomAt(1.25, view.clientWidth / 2, view.clientHeight / 2); });
+  wrap.querySelector('.fl-zout').addEventListener('click', function(){ zoomAt(0.8, view.clientWidth / 2, view.clientHeight / 2); });
+  wrap.querySelector('.fl-fit').addEventListener('click', fitAll);
+
+  var dragging = false, lx = 0, ly = 0;
+  view.addEventListener('pointerdown', function(e){
+    if (e.button !== 0 && e.button !== 1) return;
+    e.preventDefault();
+    dragging = true; lx = e.clientX; ly = e.clientY;
+    view.classList.add('fl-drag');
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    tx += e.clientX - lx; ty += e.clientY - ly;
+    lx = e.clientX; ly = e.clientY;
+    apply();
+  });
+  function stop(){ dragging = false; view.classList.remove('fl-drag'); }
+  view.addEventListener('pointerup', stop);
+  view.addEventListener('pointercancel', stop);
+  view.addEventListener('auxclick', function(e){
+    if (e.button === 1) e.preventDefault();
+  });
+
+  view.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var r = view.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  view.addEventListener('keydown', function(e){
+    if (e.key === '+' || e.key === '=') zoomAt(1.25, view.clientWidth / 2, view.clientHeight / 2);
+    if (e.key === '-') zoomAt(0.8, view.clientWidth / 2, view.clientHeight / 2);
+    if (e.key === '0') fitAll();
+    if (e.key === 'ArrowLeft') { tx += 60; apply(); }
+    if (e.key === 'ArrowRight') { tx -= 60; apply(); }
+    if (e.key === 'ArrowUp') { ty += 60; apply(); }
+    if (e.key === 'ArrowDown') { ty -= 60; apply(); }
+  });
+})();
+</script>
 
 <script>
 /* ─── Data ─── */
@@ -1900,13 +2470,13 @@ const explorations = {
     },
     {
       id: 'interaction',
-      title: 'Community Shield Interface',
+      title: 'Community Shield Process & Wireframes',
       preview: '',
       prototypeUrl: 'https://embed.figma.com/proto/hK6aukw6ycywhFeItD7EKr/HIGH-FED-PROTOTYPE?node-id=0-1&t=7NavETDccfAFEiTh-1&scaling=scale-down&content-scaling=fixed&embed-host=share',
       prototypeLabel: 'ABSA / Community Shield Interface',
       prototypeHeading: 'Explore the Interface.',
       prototypeDescription: 'Explore the interactive recipient-check flow and risk decision behind Community Shield.',
-      intro: 'Explore the recipient-check flow and risk decision behind Community Shield.',
+      intro: 'Explore the design process and wireframes behind the Community Shield reporting flow.',
       context: 'Community Shield needed to turn reports into a useful layer of protection at the moment a user is preparing to send money.',
       rationale: 'The interface presents recipient flags, a clear explanation of the risk, and adaptive verification for flagged transfers. The sequence is designed to give the user enough information to decide whether to continue without disrupting normal transactions.',
       closing: 'The interaction shows Community Shield as both a warning system and a shared source of trust, with community reporting extending the information over time.',
@@ -1972,6 +2542,14 @@ function showPage(page, projectId, explorationId) {
     campaignGalleryCleanup();
     campaignGalleryCleanup = null;
   }
+  document.body.classList.remove('ph-no-custom-cursor');
+  document.body.classList.remove('fl-no-custom-cursor');
+  if (page === 'project' && projectId === 'absa-community-shield') {
+    document.body.classList.add('ph-no-custom-cursor');
+  }
+  if (page === 'exploration' && projectId === 'absa-community-shield' && explorationId === 'interaction') {
+    document.body.classList.add('fl-no-custom-cursor');
+  }
   if (!(page === 'exploration' && projectId === 'pubg-athena' && explorationId === 'comic') && comicFlipbookCleanup) {
     comicFlipbookCleanup();
     comicFlipbookCleanup = null;
@@ -2022,10 +2600,72 @@ function renderCards() {
 }
 
 /* ─── Project Page ─── */
+function phoneStoryboardMarkup(prototypeUrl) {
+  return `
+<!-- ============================================================
+  PHONE STORYBOARD (drop-in section)
+  Four phone mockups side by side.
+  - Entrance: the phones start piled up in the middle and fan out
+    into a staggered row when the section scrolls into view (once).
+  - Under each phone is a numbered step with a short note, joined by
+    thin lines, so the row reads as a user journey.
+  - Click a phone or its step to spotlight it. The others dim and a
+    soft glow appears behind the chosen phone. Click again to reset.
+  - A clear button links to the interactive prototype.
+  - On phones the row becomes a swipeable strip.
+  Paste the HTML where the screens should go, the CSS into the page
+  <style>, and the JS at the end of the body.
+  Every class starts with ph- so nothing clashes.
+============================================================ -->
+
+<!-- ============ HTML ============ -->
+<!-- Each phone image should be its own PNG with a TRANSPARENT background,
+     already inside the iPhone frame. Keep all four the same size.
+     Do NOT add width/height attributes to the img tags.
+     --i is the position (0 to 3). Keep it in order. -->
+<section class="ph-wrap">
+  <div class="ph-stage">
+    <figure class="ph-phone" style="--i:0"><img src="assets/absa-community-shield/phone-storyboard/pay-recipients.webp" alt="Pay screen with a Report button next to each saved recipient"></figure>
+    <figure class="ph-phone" style="--i:1"><img src="assets/absa-community-shield/phone-storyboard/report-reason.webp" alt="Report screen asking why the account is being reported"></figure>
+    <figure class="ph-phone" style="--i:2"><img src="assets/absa-community-shield/phone-storyboard/transfer-warning.webp" alt="Confirm Transfer screen showing a Community Flagged Account warning"></figure>
+    <figure class="ph-phone" style="--i:3"><img src="assets/absa-community-shield/phone-storyboard/report-success.webp" alt="Report Successful confirmation screen"></figure>
+  </div>
+
+  <div class="ph-steps">
+    <button type="button" class="ph-step" aria-pressed="false">
+      <span class="ph-n">01</span>
+      <strong>Report from your recipients</strong>
+      <span class="ph-note">Every saved recipient has a Report button, so flagging an account takes one tap.</span>
+    </button>
+    <button type="button" class="ph-step" aria-pressed="false">
+      <span class="ph-n">02</span>
+      <strong>Say what happened</strong>
+      <span class="ph-note">The customer picks the reason, confirms they paid from their Absa account, and submits evidence.</span>
+    </button>
+    <button type="button" class="ph-step" aria-pressed="false">
+      <span class="ph-n">03</span>
+      <strong>Warn before anyone pays</strong>
+      <span class="ph-note">Other customers see a Community Flagged Account warning, with how often it was reported and why, before they send money.</span>
+    </button>
+    <button type="button" class="ph-step" aria-pressed="false">
+      <span class="ph-n">04</span>
+      <strong>Close the loop</strong>
+      <span class="ph-note">A clear confirmation explains that every report is reviewed by Absa's fraud team.</span>
+    </button>
+  </div>
+
+  <a class="ph-proto" href="${prototypeUrl}" target="_blank" rel="noopener">View the interactive prototype <span aria-hidden="true">&nearr;</span></a>
+</section>`;
+}
+
 function renderProject(id) {
   const p = projects.find(proj => proj.id === id);
   if (!p) return;
 
+  document.querySelectorAll('#exploration-content .ph-wrap').forEach(wrap => wrap.remove());
+  const interfaceChapter = p.id === 'absa-community-shield'
+    ? explorations[p.id].find(chapter => chapter.id === 'interaction')
+    : null;
   const idx = projects.indexOf(p);
   const prev = projects[idx - 1];
   const next = projects[idx + 1];
@@ -2103,7 +2743,7 @@ function renderProject(id) {
       <!-- Outcome -->
       <section class="proj-section reveal">
         <p class="proj-section-label">04 — Final Outcome</p>
-        ${p.id === 'fynbos' && p.mockup7 && !p.mockup8 ? `
+        ${p.id === 'absa-community-shield' ? '' : p.id === 'fynbos' && p.mockup7 && !p.mockup8 ? `
         <!-- ROTOCON 7-Image Gallery -->
         <!-- Row 1: Three detail shots - full size, no cropping -->
         <div class="proj-images three-col" style="margin-bottom:24px; gap:20px;">
@@ -2291,6 +2931,13 @@ function renderProject(id) {
           </div>
         </div>
         `}
+        ${interfaceChapter ? `
+        <div class="ph-overview-section">
+          <h2 class="proj-heading">Community Shield <em>Interface</em></h2>
+          <div class="proj-text"><p>${interfaceChapter.prototypeDescription}</p></div>
+          ${phoneStoryboardMarkup(interfaceChapter.prototypeUrl)}
+        </div>
+        ` : ''}
       </section>
 
       ${explorations[p.id] ? `
@@ -2363,6 +3010,7 @@ function renderProject(id) {
       <span class="footer-back-top" onclick="navigate('home')">← All Projects</span>
     </footer>
   `;
+  if (interfaceChapter) runPhoneStoryboardScript();
 }
 
 function renderExploration(projectId, explorationId) {
@@ -2372,6 +3020,7 @@ function renderExploration(projectId, explorationId) {
   const chapter = list[chapterIndex];
   if (!parent || !chapter) return;
 
+  document.querySelectorAll('#project-content .ph-wrap').forEach(wrap => wrap.remove());
   const prevChapter = list[chapterIndex - 1];
   const nextChapter = list[chapterIndex + 1];
   const heroSrc = chapter.preview || parent.heroImg || '';
@@ -2417,6 +3066,18 @@ function renderExploration(projectId, explorationId) {
           <button type="button" class="fb-next" aria-label="Next page">&rarr;</button>
         </div>
         <div class="fb-thumbs"></div>
+      </section>`;
+  } else if (projectId === 'absa-community-shield' && explorationId === 'interaction') {
+    gallery = `
+      <section class="fl-wrap">
+        <div class="fl-tools">
+          <button type="button" class="fl-zin" aria-label="Zoom in">+</button>
+          <button type="button" class="fl-zout" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="fl-fit">Fit</button>
+        </div>
+        <div class="fl-view" tabindex="0" aria-label="User flow diagram. Scroll to zoom, middle-click and drag to pan, or use the buttons and arrow keys.">
+          <div class="fl-canvas"></div>
+        </div>
       </section>`;
   } else if (total === 1) {
     gallery = `<div class="proj-images">${tile(chapter.images[0], 0, true)}</div>`;
@@ -2480,8 +3141,8 @@ function renderExploration(projectId, explorationId) {
       </section>
 
       <section class="proj-section reveal">
-        <p class="proj-section-label">${chapter.prototypeUrl ? '02 — Interactive Prototype' : '02 — Visuals'}</p>
-        ${chapter.prototypeUrl ? `
+        <p class="proj-section-label">${projectId === 'absa-community-shield' && explorationId === 'interaction' ? '02 — Process & Wireframes' : chapter.prototypeUrl ? '02 — Interactive Prototype' : '02 — Visuals'}</p>
+        ${projectId === 'absa-community-shield' && explorationId === 'interaction' ? gallery : chapter.prototypeUrl ? `
           <div class="prototype-section">
             <header class="prototype-header">
               <div>
@@ -2533,10 +3194,30 @@ function renderExploration(projectId, explorationId) {
   } else if (projectId === 'pubg-athena' && explorationId === 'comic') {
     if (comicFlipbookCleanup) comicFlipbookCleanup();
     initComicFlipbook(explorationContent.querySelector('.fb-wrap'));
+  } else if (projectId === 'absa-community-shield' && explorationId === 'interaction') {
+    runFlowDiagramScript();
   } else if (campaignGalleryCleanup) {
     campaignGalleryCleanup();
     campaignGalleryCleanup = null;
   }
+}
+
+function runPhoneStoryboardScript() {
+  const source = document.getElementById('phone-storyboard-code');
+  if (!source) throw new Error('Phone storyboard initializer is missing.');
+  const script = document.createElement('script');
+  script.textContent = source.textContent;
+  document.body.appendChild(script);
+  script.remove();
+}
+
+function runFlowDiagramScript() {
+  const source = document.getElementById('flow-diagram-code');
+  if (!source) throw new Error('Flow diagram initializer is missing.');
+  const script = document.createElement('script');
+  script.textContent = source.textContent;
+  document.body.appendChild(script);
+  script.remove();
 }
 
 function initComicFlipbook(wrap) {
