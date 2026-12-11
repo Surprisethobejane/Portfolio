@@ -821,6 +821,11 @@ nav.scrolled {
   align-items: stretch;
 }
 .fynbos-packaging-final .proj-img-wrap { min-height: 100%; }
+.fynbos-packaging-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
 .fynbos-packaging-note {
   display: flex;
   flex-direction: column;
@@ -1806,6 +1811,7 @@ footer {
   .fynbos-finishing-panel { grid-template-columns: 1fr 1fr; gap: 16px; }
   .fynbos-packaging-gallery { gap: 44px; }
   .fynbos-packaging-final { grid-template-columns: 1fr; }
+  .fynbos-packaging-details { grid-template-columns: 1fr; }
   .fynbos-packaging-note { min-height: 280px; }
   .fynbos-packaging-caption { flex-direction: column; gap: 4px; }
   .fynbos-packaging-caption span:last-child { text-align: left; }
@@ -2922,17 +2928,21 @@ const explorations = {
     {
       id: 'packaging',
       title: 'FYNBOS Picnic Packaging',
-      preview: 'assets/rotocon/fynbos-picnic-packaging.png',
+      preview: 'assets/rotocon/fynbos-picnic-packaging.jpeg',
       intro: 'Discover the sustainable packaging concept created to carry the complete picnic experience.',
       context: 'The packaging brief extended the existing wine label into a complete experience. The sustainable picnic box had to hold a bottle, glasses, and picnic essentials in one compact, practical, and realistic package.',
       rationale: 'The concept connects the wine to the botanical garden setting. Carrying ease, compact construction, and the relationship between bottle, label, and picnic elements were considered alongside the existing FYNBOS visual language.',
       closing: 'The packaging extends the project beyond shelf presentation and makes the wine\'s South African origin part of a tangible outdoor experience.',
       images: [
         'assets/rotocon/fynbos-picnic-die-lines.svg',
-        'assets/rotocon/fynbos-picnic-packaging.png'
+        'assets/rotocon/fynbos-picnic-full-body.jpeg',
+        'assets/rotocon/fynbos-picnic-angled.jpeg',
+        'assets/rotocon/fynbos-picnic-packaging.jpeg'
       ],
       imageAlts: [
         'FYNBOS picnic packaging die lines and construction layout',
+        'Full exterior view of the FYNBOS picnic packaging',
+        'Angled view showing the open FYNBOS picnic packaging and contents',
         'Open FYNBOS picnic packaging with wine, glasses, cutlery, biscuits, and berries'
       ]
     },
@@ -3745,8 +3755,8 @@ function renderExploration(projectId, explorationId) {
               <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
             </div>
             <figcaption class="fynbos-packaging-caption">
-              <span>02 — Final presentation</span>
-              <span>Picnic set / open view</span>
+              <span>02 — Exterior study</span>
+              <span>Full-body view / carry form</span>
             </figcaption>
           </figure>
           <aside class="fynbos-packaging-note" aria-label="Packaging design details">
@@ -3754,6 +3764,28 @@ function renderExploration(projectId, explorationId) {
             <h3>Designed to <em>carry</em> the occasion.</h3>
             <p>A compact construction brings the bottle, glassware, and picnic essentials together in one tactile, considered presentation.</p>
           </aside>
+        </div>
+        <div class="fynbos-packaging-details">
+          <figure class="fynbos-packaging-figure">
+            <div class="proj-img-wrap" style="aspect-ratio:auto;" onclick="openLightbox('${chapter.images[2]}', '${safeTitle} 3 / ${total}')">
+              <img src="${chapter.images[2]}" alt="${imageAlt(2)}" loading="lazy" style="width:100%;height:auto;object-fit:contain;" />
+              <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+            </div>
+            <figcaption class="fynbos-packaging-caption">
+              <span>03 — Interior angle</span>
+              <span>Contents / arrangement</span>
+            </figcaption>
+          </figure>
+          <figure class="fynbos-packaging-figure">
+            <div class="proj-img-wrap" style="aspect-ratio:auto;" onclick="openLightbox('${chapter.images[3]}', '${safeTitle} 4 / ${total}')">
+              <img src="${chapter.images[3]}" alt="${imageAlt(3)}" loading="lazy" style="width:100%;height:auto;object-fit:contain;" />
+              <div class="zoom-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>
+            </div>
+            <figcaption class="fynbos-packaging-caption">
+              <span>04 — Final presentation</span>
+              <span>Picnic set / open view</span>
+            </figcaption>
+          </figure>
         </div>
       </div>`;
   } else if (total === 1) {
