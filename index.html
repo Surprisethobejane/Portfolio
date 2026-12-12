@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#F4F0E8" />
-<meta name="description" content="The portfolio of Suprise Thobejane, an Integrated Communication Designer working across branding, digital design, packaging, interaction, and 3D." />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F4F0E8">
+<meta name="description" content="The portfolio of Suprise Thobejane, an Integrated Communication Designer working across branding, digital design, packaging, interaction, and 3D.">
 <title>Suprise Thobejane — Integrated Communication Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 /* ─── Reset & Base ─── */
@@ -1360,18 +1360,7 @@ nav.scrolled {
 .idx-row:hover .idx-arrow, .idx-row:focus-visible .idx-arrow { transform: translate(3px, -3px); color: var(--accent); }
 .idx-row:focus-visible { outline: 1px solid var(--accent); outline-offset: 6px; }
 .idx-thumb { display: none; }
-.idx-preview {
-  position: fixed; top: 0; left: 0; z-index: 90;
-  width: 260px; aspect-ratio: 4 / 3;
-  pointer-events: none; opacity: 0;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  transition: opacity 0.25s;
-}
-.idx-preview.on { opacity: 1; }
-.idx-preview img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 900px), (hover: none) {
-  .idx-preview { display: none; }
   .idx-row {
     grid-template-columns: 32px minmax(0, 1fr) 72px;
     grid-template-areas: "num title thumb" "num cat thumb";
@@ -1385,7 +1374,7 @@ nav.scrolled {
   .idx-row:hover .idx-title { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .idx-title, .idx-arrow, .idx-preview { transition: none; }
+  .idx-title, .idx-arrow { transition: none; }
   .idx-row:hover .idx-title { transform: none; }
 }
 
@@ -1949,6 +1938,21 @@ footer {
     align-items: start;
   }
   .chapter-thumb { display: none; }
+  .proj-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 28px 18px;
+  }
+  .proj-nav .proj-nav-back { display: none; }
+  .proj-nav .proj-nav-item { min-width: 0; gap: 8px; }
+  .proj-nav .proj-nav-item > div { min-width: 0; }
+  .proj-nav .proj-nav-name {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .proj-nav .proj-nav-arrow { font-size: 22px; }
   .print-collection-page { padding: 112px 18px 48px; }
   .print-work-toolbar { align-items: stretch; flex-direction: column; gap: 14px; }
   .print-work-filters {
@@ -2263,10 +2267,9 @@ body.fl-no-custom-cursor .cursor { display: none; }
     <div class="idx-list" id="project-grid">
       <!-- Rows injected by JS -->
     </div>
-    <div class="idx-preview" id="idx-preview" aria-hidden="true"><img alt="" /></div>
   </section>
 
-  <footer>
+  <footer aria-label="Home page footer">
     <span class="footer-copy">© 2026 Suprise Thobejane</span>
     <span class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</span>
   </footer>
@@ -2322,7 +2325,7 @@ body.fl-no-custom-cursor .cursor { display: none; }
       </div>
     </div>
   </div>
-  <footer>
+  <footer aria-label="About page footer">
     <span class="footer-copy">© 2026 Suprise Thobejane</span>
     <span class="footer-back-top" onclick="navigate('home')">← Back to work</span>
   </footer>
@@ -2341,7 +2344,7 @@ body.fl-no-custom-cursor .cursor { display: none; }
         </a>
         <a href="tel:+27693441834" class="contact-link-row">
           <span class="contact-link-label">Phone</span>
-          <span class="contact-link-value">069 344 1834 <span class="arrow-icon">↗</span></span>
+          <span class="contact-link-value">069&nbsp;344&nbsp;1834 <span class="arrow-icon">↗</span></span>
         </a>
         <a class="contact-link-row cv-link" href="assets/cv/Suprise_Thobejane_CV_with_Cover_Letter.pdf" download>
           <span class="contact-link-label">Curriculum Vitae</span>
@@ -2357,7 +2360,7 @@ body.fl-no-custom-cursor .cursor { display: none; }
       </div>
     </div>
   </div>
-  <footer>
+  <footer aria-label="Contact page footer">
     <span class="footer-copy">© 2026 Suprise Thobejane</span>
     <span class="footer-back-top" onclick="navigate('home')">← Back to work</span>
   </footer>
@@ -2449,7 +2452,7 @@ body.fl-no-custom-cursor .cursor { display: none; }
 
   // boxes: [id, kind, x, y, w, h, text, diamond?]
   var NODES = [
-    ['A1','user',92,152,190,70,'User opens Absa app'],
+    ['A1','user',92,152,190,70,'User opens ABSA app'],
     ['A2','user',472,152,190,70,'Select Transfer'],
     ['A3','user',92,272,190,70,'Enter recipient account details'],
     ['A4','user',472,272,190,70,'Enter payment amount'],
@@ -2469,7 +2472,7 @@ body.fl-no-custom-cursor .cursor { display: none; }
     ['F1','user',1329,152,220,70,'Open Transaction History'],
     ['F2','user',1780,152,220,66,'Select completed transaction'],
     ['F3','user',1329,267,220,66,'Report Account'],
-    ['F4','gate',1790,257,200,86,'Completed transaction linking users exists?',1],
+    ['F4','gate',1790,257,200,86,'Is this completed transaction linked to the user?',1],
     ['R','stop',1329,422,220,70,'Reporting unavailable without a completed transaction'],
     ['G1','user',1329,606,220,102,'Select predefined reason: item not delivered, fake payment proof, service not provided, refused payment, or other supported category'],
     ['G2','user',1780,606,220,100,'Upload supporting evidence or documents'],
@@ -2700,11 +2703,10 @@ const projects = [
     id: 'braida-ready',
     title: 'Braida Ready: Brand Identity Design',
     category: 'Brand Identity',
-    description: 'A full brand identity system for a real haircare startup — logo, typography, colour, pattern, and applications across print, digital, and merchandise.',
+    description: 'A complete self-initiated brand identity concept for a fictional haircare startup — logo, typography, colour, pattern, and applications across print, digital, and merchandise.',
     color: '#2e1c14',
     accent: '#e2725b',
     thumb: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/1_c8jpxo.png',
-    preview: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/8_er5ivo.png',
     heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/1_c8jpxo.png',
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/1_c8jpxo.png',
     mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/2_pcrigy.png',
@@ -2714,8 +2716,8 @@ const projects = [
     mockup6: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/6_ke68ap.png',
     mockup7: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085233/7_rha4vo.png',
     mockup8: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778085232/8_er5ivo.png',
-    context: 'Braida Ready is a startup offering pre-stretched, pre-sectioned, and pre-oiled braiding hair designed to modernise the braiding ritual without stripping it of its cultural meaning. The brief required a full brand identity system including logo, typography, colour, pattern, photography direction, and applications across digital and print.',
-    goal: 'To position Braida Ready as a trusted, premium haircare brand that empowers women by saving time without compromising cultural authenticity. The brand needed to feel confident and modern while staying deeply rooted in heritage.',
+    context: 'Braida Ready is a fictional haircare startup concept offering pre-stretched, pre-sectioned, and pre-oiled braiding hair designed to modernise the braiding ritual without stripping it of its cultural meaning. The self-initiated brief required a full brand identity system including logo, typography, colour, pattern, photography direction, and applications across digital and print.',
+    goal: 'To position the Braida Ready concept as a trusted, premium haircare brand that empowers women by saving time without compromising cultural authenticity. The brand needed to feel confident and modern while staying deeply rooted in heritage.',
     role: 'Lead designer across the entire identity system: brand strategy, logo design, icon development, typography system, colour palette, pattern design, photography guidelines, and brand applications across packaging, social media, print, and merchandise.',
     concept: 'The entire brand is anchored by a single brand promise: "Less Time, More Tradition." The logo is a bold "B" form with a custom "R" carved into the negative space, referencing both the brand name and the act of hair sectioning. The curved R suggests movement and readiness. Every design decision traces back to the tension between speed and heritage, modern and rooted.',
     inspiration: 'The geometric brand pattern draws directly from traditional African weaving rhythms, reframed through a clean, minimal lens. The photography direction is built around three words: Empowered, Effortless, Rooted. The brand\'s visual language was shaped by high-end global cosmetic and lifestyle brands while keeping its cultural specificity intact.',
@@ -2738,7 +2740,6 @@ const projects = [
     color: '#4A0D12',
     accent: '#D4AF37',
     thumb: 'assets/rotocon/white-wine-foiling.webp',
-    preview: 'assets/rotocon/fynbos-picnic-angled.jpeg',
     heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778092620/FINAL_MOCKUP_1_REDONE_nlcykf.png',
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778091271/three_jyxuc4.png',
     mockup2: 'assets/rotocon/fynbos-chenin-blanc-label.webp',
@@ -2769,7 +2770,6 @@ const projects = [
     color: '#0A0A0F',
     accent: '#D4AF37',
     thumb: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
-    preview: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096269/C2_rukijb.png',
     heroImg: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
     mockup1: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096484/FINAL_DESIGN_a1ecvu.png',
     mockup2: 'https://res.cloudinary.com/dkgs5r6ro/image/upload/q_auto/f_auto/v1778096222/character_in_colour-01_awbaab.png',
@@ -2798,7 +2798,6 @@ const projects = [
     color: '#24231F',
     accent: '#9B6B45',
     thumb: 'assets/print-work/team-south-africa-exhibition.webp',
-    preview: 'assets/print-work/aids-exhibition-booth-design.webp',
   },
   {
     id: 'absa-community-shield',
@@ -2808,7 +2807,6 @@ const projects = [
     color: '#861A22',
     accent: '#E31B23',
     thumb: 'assets/absa-community-shield/shield-campaign-community-shield.webp',
-    preview: 'assets/absa-community-shield/shield-campaign-community-shield.webp',
     heroImg: '',
     mockup1: '',
     mockup2: '',
@@ -3237,7 +3235,7 @@ function updateNav(page) {
 function renderCards() {
   const grid = document.getElementById('project-grid');
   grid.innerHTML = projectSequence.map((p, i) => `
-    <article class="idx-row reveal" role="link" tabindex="0" data-thumb="${p.preview || p.thumb}" onclick="navigate('project','${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('project','${p.id}')}">
+    <article class="idx-row reveal" role="link" tabindex="0" onclick="navigate('project','${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('project','${p.id}')}">
       <span class="idx-num">${String(i + 1).padStart(2, '0')}</span>
       <h3 class="idx-title">${p.title}</h3>
       <span class="idx-cat">${p.category}</span>
@@ -3245,32 +3243,6 @@ function renderCards() {
       <img class="idx-thumb" src="${p.thumb}" alt="" loading="lazy" />
     </article>
   `).join('');
-
-  const preview = document.getElementById('idx-preview');
-  if (!preview || !window.matchMedia('(hover: hover) and (min-width: 901px)').matches) return;
-  const img = preview.querySelector('img');
-  let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = null;
-  const aim = e => {
-    tx = Math.min(e.clientX + 28, window.innerWidth - 310);
-    ty = Math.max(90, Math.min(e.clientY - 110, window.innerHeight - 240));
-  };
-  const tick = () => {
-    x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-    preview.style.transform = `translate3d(${x}px,${y}px,0)`;
-    raf = on ? requestAnimationFrame(tick) : null;
-  };
-  grid.addEventListener('mousemove', aim);
-  grid.querySelectorAll('.idx-row').forEach(row => {
-    row.addEventListener('mouseenter', e => {
-      img.src = row.dataset.thumb;
-      aim(e);
-      if (!on) { x = tx; y = ty; }
-      on = true;
-      preview.classList.add('on');
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-    row.addEventListener('mouseleave', () => { on = false; preview.classList.remove('on'); });
-  });
 }
 
 /* ─── Project Page ─── */
@@ -3314,7 +3286,7 @@ function phoneStoryboardMarkup(prototypeUrl) {
     <button type="button" class="ph-step" aria-pressed="false">
       <span class="ph-n">02</span>
       <strong>Say what happened</strong>
-      <span class="ph-note">The customer picks the reason, confirms they paid from their Absa account, and submits evidence.</span>
+      <span class="ph-note">The customer picks the reason, confirms they paid from their ABSA account, and submits evidence.</span>
     </button>
     <button type="button" class="ph-step" aria-pressed="false">
       <span class="ph-n">03</span>
@@ -3324,7 +3296,7 @@ function phoneStoryboardMarkup(prototypeUrl) {
     <button type="button" class="ph-step" aria-pressed="false">
       <span class="ph-n">04</span>
       <strong>Close the loop</strong>
-      <span class="ph-note">A clear confirmation explains that every report is reviewed by Absa's fraud team.</span>
+      <span class="ph-note">A clear confirmation explains that every report is reviewed by ABSA's fraud team.</span>
     </button>
   </div>
 
