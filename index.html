@@ -519,6 +519,10 @@ nav.scrolled {
 }
 .arrow-icon { transition: transform 0.3s var(--ease); }
 .contact-link-row:hover .arrow-icon { transform: translate(4px, -4px); }
+.contact-link-row.cv-link .contact-link-label,
+.contact-link-row.cv-link .contact-link-value {
+  color: var(--accent);
+}
 
 .contact-right {
   padding-top: 16px;
@@ -565,38 +569,6 @@ nav.scrolled {
   line-height: 1.7;
   color: rgba(253,252,248,0.5);
 }
-.cv-card {
-  margin-top: 24px;
-  padding: 32px 40px;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
-}
-.cv-card-title {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 10px;
-}
-.cv-card-copy {
-  font-size: 13px;
-  font-weight: 300;
-  line-height: 1.7;
-  color: var(--ink-dim);
-  margin-bottom: 24px;
-}
-.cv-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 300;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.cv-download:hover .arrow-icon { transform: translate(4px, -4px); }
 
 /* ─── PROJECT PAGE ─── */
 #project { padding-top: 0; }
@@ -1587,30 +1559,61 @@ nav.scrolled {
   flex: none;
   height: 100%;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
-  background: #222;
+  background: transparent;
   transition: width 0.7s cubic-bezier(0.22, 0.8, 0.2, 1), height 0.7s cubic-bezier(0.22, 0.8, 0.2, 1);
 }
-.pp-s img {
+.pp-phone {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  height: 100%;
-  transform: translate(-50%, -50%);
-  object-fit: contain;
-  pointer-events: none;
+  inset: 2% 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 13px 10px 18px;
+  overflow: hidden;
+  border: 7px solid #151515;
+  border-radius: clamp(28px, 5vw, 46px);
+  background: #151515;
+  box-shadow: 0 20px 50px rgba(14, 14, 12, 0.22);
   opacity: 0.45;
   filter: grayscale(0.8);
-  transition: width 0.7s cubic-bezier(0.22, 0.8, 0.2, 1), height 0.7s cubic-bezier(0.22, 0.8, 0.2, 1), opacity 0.5s, filter 0.5s, transform 0.5s;
+  transition: opacity 0.5s, filter 0.5s, transform 0.5s;
 }
-.pp-s.pp-on img { opacity: 1; filter: none; }
+.pp-phone::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  z-index: 2;
+  width: 34%;
+  height: 5px;
+  border-radius: 999px;
+  background: #3a3a3a;
+  transform: translateX(-50%);
+}
+.pp-phone-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: clamp(18px, 3vw, 30px);
+  background: transparent;
+}
+.pp-s img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.5s var(--ease);
+}
+.pp-s.pp-on .pp-phone { opacity: 1; filter: none; }
 @media (hover: hover) {
-  .pp-s:not(.pp-on):hover img {
+  .pp-s:not(.pp-on):hover .pp-phone {
     opacity: 0.85;
     filter: none;
-    transform: translate(-50%, -50%) scale(1.05);
+    transform: scale(1.03);
   }
 }
 .pp-s .pp-n {
@@ -1661,16 +1664,16 @@ nav.scrolled {
 .pp-arrows button:active { transform: scale(0.95); }
 .pp-arrows button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @keyframes pp-pulse {
-  35% { opacity: 0.95; filter: none; transform: translate(-50%, -50%) scale(1.06); }
+  35% { opacity: 0.95; filter: none; transform: scale(1.04); }
 }
-.pp-s.pp-wave:not(.pp-on) img { animation: pp-pulse 0.9s ease both; }
+.pp-s.pp-wave:not(.pp-on) .pp-phone { animation: pp-pulse 0.9s ease both; }
 body.pp-no-custom-cursor,
 body.pp-no-custom-cursor * { cursor: auto !important; }
 body.pp-no-custom-cursor .pp-s,
 body.pp-no-custom-cursor .pp-arrows button { cursor: pointer !important; }
 body.pp-no-custom-cursor .cursor { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .pp-s, .pp-s img { transition-duration: 0.01s; }
+  .pp-s, .pp-phone, .pp-s img { transition-duration: 0.01s; }
 }
 .exploration-embed {
   width: 100%;
@@ -2330,6 +2333,10 @@ body.fl-no-custom-cursor .cursor { display: none; }
           <span class="contact-link-label">Phone</span>
           <span class="contact-link-value">069 344 1834 <span class="arrow-icon">↗</span></span>
         </a>
+        <a class="contact-link-row cv-link" href="assets/cv/Suprise_Thobejane_CV_with_Cover_Letter.pdf" download>
+          <span class="contact-link-label">Curriculum Vitae</span>
+          <span class="contact-link-value">Download CV <span class="arrow-icon">↗</span></span>
+        </a>
       </div>
     </div>
     <div class="contact-right reveal">
@@ -2338,13 +2345,6 @@ body.fl-no-custom-cursor .cursor { display: none; }
         <div class="availability-status"><span class="status-dot"></span> Available for opportunities</div>
         <p class="availability-note">Available for professional opportunities, freelance projects, and full-time positions. Open to working with local studios, agencies, and remote teams.</p>
       </div>
-      <section class="cv-card" aria-labelledby="cv-title">
-        <h3 class="cv-card-title" id="cv-title">Creative <em>CV</em></h3>
-        <p class="cv-card-copy">View my experience, skills, selected projects, references, and cover letter in one downloadable PDF.</p>
-        <a class="cv-download" href="assets/cv/Suprise_Thobejane_CV_with_Cover_Letter.pdf" download>
-          Download CV <span class="arrow-icon" aria-hidden="true">↓</span>
-        </a>
-      </section>
     </div>
   </div>
   <footer>
@@ -2816,6 +2816,14 @@ const projects = [
   },
 ];
 
+const projectSequence = [
+  projects.find(project => project.id === 'absa-community-shield'),
+  projects.find(project => project.id === 'fynbos'),
+  projects.find(project => project.id === 'pubg-athena'),
+  projects.find(project => project.id === 'braida-ready'),
+  projects.find(project => project.id === 'print-work'),
+];
+
 const printWorkProjects = [
   {
     category: 'apparel',
@@ -3213,7 +3221,7 @@ function updateNav(page) {
 /* ─── Project Cards ─── */
 function renderCards() {
   const grid = document.getElementById('project-grid');
-  grid.innerHTML = projects.map((p, i) => `
+  grid.innerHTML = projectSequence.map((p, i) => `
     <article class="idx-row reveal" role="link" tabindex="0" data-thumb="${p.thumb}" onclick="navigate('project','${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('project','${p.id}')}">
       <span class="idx-num">${String(i + 1).padStart(2, '0')}</span>
       <h3 class="idx-title">${p.title}</h3>
@@ -3318,9 +3326,9 @@ function renderPrintWork(p) {
     { id: 'branding', label: 'Branding & print' },
     { id: 'promotional', label: 'Promotional' }
   ];
-  const idx = projects.indexOf(p);
-  const prev = projects[idx - 1];
-  const next = projects[idx + 1];
+  const idx = projectSequence.indexOf(p);
+  const prev = projectSequence[idx - 1];
+  const next = projectSequence[idx + 1];
 
   document.getElementById('project-content').innerHTML = `
     <main class="print-collection-page">
@@ -3466,9 +3474,9 @@ function renderProject(id) {
   const interfaceChapter = p.id === 'absa-community-shield'
     ? explorations[p.id].find(chapter => chapter.id === 'interaction')
     : null;
-  const idx = projects.indexOf(p);
-  const prev = projects[idx - 1];
-  const next = projects[idx + 1];
+  const idx = projectSequence.indexOf(p);
+  const prev = projectSequence[idx - 1];
+  const next = projectSequence[idx + 1];
 
   const swatches = p.colors.map(c => `
     <div class="swatch" style="background:${c.hex}">
@@ -3845,9 +3853,9 @@ function renderExploration(projectId, explorationId) {
   document.querySelectorAll('#project-content .ph-wrap').forEach(wrap => wrap.remove());
   const prevChapter = list[chapterIndex - 1];
   const nextChapter = list[chapterIndex + 1];
-  const parentIdx = projects.findIndex(project => project.id === parent.id);
+  const parentIdx = projectSequence.findIndex(project => project.id === parent.id);
   const nextProject = parentIdx >= 0 && parentIdx < projects.length - 1
-    ? projects[parentIdx + 1]
+    ? projectSequence[parentIdx + 1]
     : null;
   const heroSrc = chapter.preview || parent.heroImg || '';
   const safeTitle = chapter.title.replace(/'/g, "\\'");
@@ -3872,7 +3880,11 @@ function renderExploration(projectId, explorationId) {
         <div class="pp-rail" role="group" tabindex="0" aria-label="Community Shield campaign images. Click a slice, use the arrow buttons, or press the arrow keys.">
           ${chapter.images.map((src, i) => `
             <button type="button" class="pp-s" aria-label="${chapter.imageAlts[i]}" aria-pressed="${i === 0}" tabindex="-1">
-              <img src="${src}" alt="${chapter.imageAlts[i]}" draggable="false" loading="lazy">
+              <span class="pp-phone" aria-hidden="true">
+                <span class="pp-phone-screen">
+                  <img src="${src}" alt="" draggable="false" loading="lazy">
+                </span>
+              </span>
             </button>`).join('')}
           <div class="pp-arrows" role="group" aria-label="Gallery navigation">
             <button type="button" class="pp-prev" aria-label="Previous image">&larr;</button>
@@ -4352,7 +4364,7 @@ function initCampaignSlices(section) {
   var count = slices.length;
   var gap = 10;
   var active = 0;
-  var ratios = slices.map(function() { return 0.6; });
+  var ratios = slices.map(function() { return 0.8; });
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var resizeObserver = null;
   var intersectionObserver = null;
@@ -4380,8 +4392,6 @@ function initCampaignSlices(section) {
       slice.classList.toggle('pp-on', isActive);
       if (isActive) slice.classList.remove('pp-wave');
       slice.setAttribute('aria-pressed', String(isActive));
-      images[index].style.height = imageHeight + 'px';
-      images[index].style.width = (imageHeight * ratios[index]) + 'px';
     });
   }
   function setActive(index) {
@@ -4391,25 +4401,12 @@ function initCampaignSlices(section) {
     active = nextIndex;
     layout();
   }
-  function readRatio(index) {
-    var image = images[index];
-    if (image.naturalWidth && image.naturalHeight) {
-      ratios[index] = image.naturalWidth / image.naturalHeight;
-      layout();
-    }
-  }
   function cleanup() {
     document.body.classList.remove('pp-no-custom-cursor');
     if (resizeObserver) resizeObserver.disconnect();
     if (intersectionObserver) intersectionObserver.disconnect();
     window.removeEventListener('resize', layout);
-    images.forEach(function(image, index) {
-      image.removeEventListener('load', loadHandlers[index]);
-    });
   }
-  var loadHandlers = images.map(function(image, index) {
-    return function() { readRatio(index); };
-  });
 
   slices.forEach(function(slice, index) {
     var numberTag = document.createElement('span');
@@ -4426,8 +4423,6 @@ function initCampaignSlices(section) {
       }
     });
 
-    images[index].addEventListener('load', loadHandlers[index]);
-    if (images[index].complete) readRatio(index);
   });
   rail.addEventListener('keydown', function(event) {
     if (event.key === 'ArrowRight') {
