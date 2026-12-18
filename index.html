@@ -551,18 +551,6 @@ nav.scrolled {
   letter-spacing: -0.01em;
   margin-bottom: 20px;
 }
-.status-dot {
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: #5BCC8A;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 3px rgba(91,204,138,0.25);
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(91,204,138,0.25); }
-  50% { box-shadow: 0 0 0 7px rgba(91,204,138,0.1); }
-}
 .availability-note {
   font-size: 13px;
   font-weight: 300;
@@ -2431,19 +2419,6 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   white-space: pre;
   user-select: none;
 }
-.rail-status {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #5BCC8A;
-  box-shadow: 0 0 0 3px rgba(91, 204, 138, 0.24);
-  animation: pulseDot 2.2s ease-in-out infinite;
-}
-@keyframes pulseDot {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(91, 204, 138, 0.24); }
-  50% { box-shadow: 0 0 0 7px rgba(91, 204, 138, 0.08); }
-}
-
 /* ============================================================================
    3. PAGE SYSTEM & TRANSITION CURTAIN
    ============================================================================ */
@@ -2987,14 +2962,6 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
   font-size: 28px;
   font-style: italic;
   margin-bottom: 16px;
-}
-.status-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #5BCC8A;
-  flex-shrink: 0;
-  animation: pulseDot 2s ease-in-out infinite;
 }
 .availability-note {
   font-size: 14px;
@@ -3930,7 +3897,6 @@ nav.rail-nav {
   </nav>
   <div class="rail-bottom">
     <div class="rail-ascii" aria-hidden="true">+--+<br>|ST|<br>+--+</div>
-    <span class="rail-status" title="Available for opportunities"></span>
   </div>
 </aside>
 
@@ -4068,7 +4034,7 @@ nav.rail-nav {
     <div class="contact-right reveal">
       <div class="availability-card">
         <p class="availability-label">Current Status</p>
-        <div class="availability-status"><span class="status-dot"></span> Available for opportunities</div>
+        <div class="availability-status">Available for opportunities</div>
         <p class="availability-note">Available for professional opportunities, freelance projects, and full-time positions. Open to working with local studios, agencies, and remote teams.</p>
       </div>
     </div>
